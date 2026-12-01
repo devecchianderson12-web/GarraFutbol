@@ -74,10 +74,10 @@ void textC(BitmapFont& f, const std::string& s, float cx, float y, float scale, 
 }
 float textW(BitmapFont& f, const std::string& s, float scale) { return f.width(s, scale); }
 
-void drawBackPattern(float t) {
-    plat::Image* p = image("assets/images/hud/backPattern.png");
-    if (!p) { plat::fillScreen({ 0, 40, 110, 255 }); return; }
-    plat::fillScreen({ 0, 51, 128, 255 });
+void drawBackPattern(float t, bool red) {
+    plat::Image* p = image(red ? "assets/images/hud/backPattern2.png" : "assets/images/hud/backPattern.png");
+    if (!p) { plat::fillScreen(red ? SDL_Color{ 110, 10, 8, 255 } : SDL_Color{ 0, 40, 110, 255 }); return; }
+    plat::fillScreen(red ? SDL_Color{ 113, 10, 8, 255 } : SDL_Color{ 0, 51, 128, 255 });
     // La baldosa del dibujo ocupa 150x162 dentro de la imagen de 256x256.
     const float TW = 150, TH = 162;
     const float ox = std::fmod(t * 12.0f, TW), oy = std::fmod(t * 6.0f, TH);

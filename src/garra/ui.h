@@ -26,7 +26,7 @@ void textC(BitmapFont& f, const std::string& s, float cx, float y, float scale =
 float textW(BitmapFont& f, const std::string& s, float scale = 1);
 
 // Fondo azul del menú del original (backPattern) que se desplaza despacio.
-void drawBackPattern(float t);
+void drawBackPattern(float t, bool red = false);   // red: fondo rojo del original (elegir rival)
 void drawTitleLogo(float cx, float y, float w);
 
 // Toques/clic: se detectan en coordenadas del original.

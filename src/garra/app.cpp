@@ -151,95 +151,113 @@ void drawCaptain(int team, float cx, float feetY, float scale, int anim, float t
 
 std::string stars(int n) { return std::string((size_t)std::max(0, std::min(4, n)), (char)0x89); }
 
-// Devuelve el índice del equipo o -1 si se volvió.
-int selectTeam(const std::string& tip, int start, int exclude) {
+// Texto con cortes de línea por palabras dentro de un ancho; devuelve la Y siguiente.
+float wrapText(const std::string& head, const std::string& body, float x0, float y, float maxX, SDL_Color c, float lineH) {
+    std::string all = head + body, word, line;
+    auto flush = [&] { text(fontSmall(), line, x0, y, 1, c); y += lineH; line.clear(); };
+    for (size_t i = 0; i <= all.size(); i++) {
+        const char ch = i < all.size() ? all[i] : ' ';
+        if (ch == ' ' || ch == '\n') {
+            const std::string cand = line.empty() ? word : line + " " + word;
+            if (x0 + textW(fontSmall(), cand) > maxX && !line.empty()) { flush(); line = word; }
+            else line = cand;
+            word.clear();
+            if (ch == '\n') flush();
+        } else word += ch;
+    }
+    if (!line.empty()) flush();
+    return y;
+}
+
+// Cuadro gris con las abreviaturas de los 16 equipos (4x4), como en el original.
+const float GRID_X = 104, GRID_Y = 210, GRID_W = 192, GRID_H = 62;
+SDL_FRect gridCell(int i) { return { GRID_X + 4 + (i % 4) * 46.0f, GRID_Y + 7 + (i / 4) * 12.0f, 46, 12 }; }
+
+// Devuelve el índice del equipo o -1 si se volvió. "chosen": equipo ya elegido por el usuario (al elegir
+// el rival la pantalla pasa a rojo y ese equipo queda marcado en blanco en el cuadro).
+int selectTeam(const std::string& tip, int start, int chosen) {
     const int N = (int)teams().size();
+    const bool rival = chosen >= 0;
     int sel = std::max(0, std::min(N - 1, start));
-    if (sel == exclude) sel = (sel + 1) % N;
-    float t = 0, slide = 0;
+    float t = 0;
     int result = -2;
     loop([&](float dt) {
         t += dt;
-        slide *= 0.8f;
+        // Flechas: izquierda/derecha de a uno; arriba/abajo de fila en el cuadro.
         int d = 0;
-        if (plat::pressed(plat::BTN_RIGHT) || plat::pressed(plat::BTN_DOWN)) d = 1;
-        if (plat::pressed(plat::BTN_LEFT) || plat::pressed(plat::BTN_UP)) d = -1;
-        if (g_touch.tapIn(-g_view.ox, 0, 70 + g_view.ox, 230)) d = -1;
-        if (g_touch.tapIn(330, 0, 70 + g_view.ox, 230)) d = 1;
-        if (d) {
-            do sel = (sel + d + N) % N; while (sel == exclude);
-            slide = (float)d * 40; moveSound();
+        if (plat::pressed(plat::BTN_RIGHT)) d = 1;
+        if (plat::pressed(plat::BTN_LEFT)) d = -1;
+        if (plat::pressed(plat::BTN_DOWN)) d = 4;
+        if (plat::pressed(plat::BTN_UP)) d = -4;
+        if (g_touch.tapIn(-g_view.ox, 60, 34 + g_view.ox, 80)) d = -1;
+        if (g_touch.tapIn(366, 60, 34 + g_view.ox, 80)) d = 1;
+        if (d) { sel = (sel + d + N) % N; moveSound(); }
+        for (int i = 0; i < N && i < 16; i++) {
+            const SDL_FRect c = gridCell(i);
+            if (!g_touch.tapIn(c.x, c.y, c.w, c.h)) continue;
+            if (i == sel) { click(); result = sel; return false; }   // tocar el elegido otra vez = aceptar
+            sel = i; moveSound();
         }
-        if (accept() || g_touch.tapIn(70, 0, 260, 230) || g_touch.tapIn(70, 255, 260, 45)) { click(); result = sel; return false; }
+        if (accept() || g_touch.tapIn(34, 20, 332, 180)) { click(); result = sel; return false; }
         if (goBack()) { click(); result = -1; return false; }
         return true;
     }, [&] {
-        drawBackPattern(t);
+        drawBackPattern(t, rival);
         const TeamDef& d = teams()[sel];
-        textC(fontMedium(), tip, 200, 4, 1, { 255, 230, 120, 255 });
-        if (plat::Image* b = image("assets/images/hud/selectBack.png")) blit(b, SDL_Rect{ 0, 0, 400, 139 }, 0, 24);
-        // Capitán sobre la base, con el nombre del equipo.
-        if (plat::Image* base = image("assets/images/hud/selectBase.png")) {
-            const int f = (int)(t * 10) % 12;
-            blit(base, SDL_Rect{ 0, f * 21, 64, 21 }, 70 - 32 - slide, 122);
-        }
-        drawCaptain(sel, 70 - slide, 132, 2.0f, 20, t);
-        textC(fontBig(), d.name, 245 - slide * 0.5f, 34, std::min(1.0f, 250.0f / std::max(1.0f, textW(fontBig(), d.name))));
-        const PlayerDef& cap = d.players[std::max(0, std::min(10, d.captain - 1))];
-        text(fontSmall(), text("info_captain") + cap.name, 140, 74);
-        text(fontSmall(), text("info_formation") + d.formation.substr(0, 1) + "-" + d.formation.substr(1, 1) + "-" + d.formation.substr(2), 140, 86);
+        // Franja de arriba con el pedido.
+        fillRect(-g_view.ox, 0, g_view.w, 22, { 0, 0, 0, 170 });
+        text(fontMedium(), tip, 392 - textW(fontMedium(), tip, 0.8f), 5, 0.8f, { 255, 255, 255, 255 });
+        if (!plat::touchControlsAvailable()) if (plat::Image* tipImg = image("assets/images/hud/tips/backTip(WIN).png")) blit(tipImg, blink(t) ? SDL_Rect{ 0, 0, 46, 18 } : SDL_Rect{ 0, 18, 46, 18 }, 6, 2);
+        // Nombre del equipo.
+        textC(fontBig(), d.name, 218, 30, std::min(0.85f, 270.0f / std::max(1.0f, textW(fontBig(), d.name))));
+        // Paneles del original: el chico (fuerzas) a la izquierda y el grande (datos) a la derecha.
+        if (plat::Image* b = image(rival ? "assets/images/hud/selectBack2.png" : "assets/images/hud/selectBack.png")) blit(b, SDL_Rect{ 0, 0, 400, 139 }, 0, 66);
+        if (plat::Image* base = image(rival ? "assets/images/hud/selectBase2.png" : "assets/images/hud/selectBase.png")) blit(base, SDL_Rect{ 0, ((int)(t * 10) % 11) * 21, 64, 21 }, 49 - 32, 104);
+        drawCaptain(sel, 49, 116, 1.0f, 20, t);
         const char* keys[4] = { "stat_attack", "stat_medium", "stat_defense", "stat_goalkeeper" };
         const int vals[4] = { d.offense, d.middle, d.defense, d.goalKeeper };
         for (int i = 0; i < 4; i++) {
-            text(fontSmall(), text(keys[i]), 140, 102 + i * 11);
-            text(fontSmall(), stars(vals[i]), 214, 102 + i * 11, 1, { 255, 220, 80, 255 });
+            const std::string k = text(keys[i]);
+            text(fontSmall(), k, 70 - textW(fontSmall(), k), 140 + i * 12);
+            text(fontSmall(), stars(vals[i]), 71, 140 + i * 12);
         }
-        // Información en el panel de abajo.
-        {
-            const SDL_FRect r = R(6, 168, 388, 124);
-            plat::fillRoundRect(r, 8 * g_view.k, { 70, 110, 200, 255 });
-            plat::fillRoundRect({ r.x + g_view.k, r.y + g_view.k, r.w - 2 * g_view.k, r.h - 2 * g_view.k }, 7 * g_view.k, { 0, 18, 52, 235 });
-        }
-        float y = 176;
-        auto para = [&](const std::string& head, const std::string& body, SDL_Color c) {
-            text(fontSmall(), head, 16, y, 1, c);
-            float x = 16 + textW(fontSmall(), head);
-            std::string word, line;
-            // Corte de líneas simple por palabras.
-            auto flush = [&] { text(fontSmall(), line, x, y); y += 11; x = 16; line.clear(); };
-            for (size_t i = 0; i <= body.size(); i++) {
-                const char c2 = i < body.size() ? body[i] : ' ';
-                if (c2 == ' ' || c2 == '\n') {
-                    const std::string cand = line.empty() ? word : line + " " + word;
-                    if (x + textW(fontSmall(), cand) > 384 && !line.empty()) { flush(); line = word; }
-                    else line = cand;
-                    word.clear();
-                    if (c2 == '\n') flush();
-                } else word += c2;
-            }
-            if (!line.empty()) flush();
-            y += 3;
-        };
-        para(text("info_general"), d.info, { 140, 200, 255, 255 });
-        para(text("info_theGood"), d.advantages, { 120, 255, 120, 255 });
-        para(text("info_theBad"), d.disadvantages, { 255, 130, 120, 255 });
-        // Flechas.
+        const PlayerDef& cap = d.players[std::max(0, std::min(10, d.captain - 1))];
+        float y = 73;
+        text(fontSmall(), text("info_captain") + cap.name, 130, y); y += 20;
+        text(fontSmall(), text("info_formation") + d.formation.substr(0, 1) + "-" + d.formation.substr(1, 1) + "-" + d.formation.substr(2), 130, y); y += 20;
+        y = wrapText(text("info_general"), d.info, 130, y, 396, { 255, 255, 255, 255 }, 10) + 6;
+        y = wrapText(text("info_theGood"), d.advantages, 130, y, 396, { 170, 205, 255, 255 }, 10) + 6;
+        wrapText(text("info_theBad"), d.disadvantages, 130, y, 396, { 160, 160, 175, 255 }, 10);
+        // Flechas a los costados.
         const float a = 0.5f + 0.5f * std::sin(t * 6);
         const SDL_Color yc = { 255, 220, 60, (Uint8)(150 + 105 * a) };
         auto tri = [&](float x, float y0, bool right) {
-            const float k = g_view.k, ox = g_view.ox;
-            const float s = right ? 1.0f : -1.0f;
-            plat::fillTriangle({ (x + ox) * k, (y0 - 10) * k }, { (x + ox + 12 * s) * k, y0 * k }, { (x + ox) * k, (y0 + 10) * k }, yc);
+            const float k = g_view.k, ox = g_view.ox, sg = right ? 1.0f : -1.0f;
+            plat::fillTriangle({ (x + ox) * k, (y0 - 9) * k }, { (x + ox + 11 * sg) * k, y0 * k }, { (x + ox) * k, (y0 + 9) * k }, yc);
         };
-        tri(14, 92, false); tri(386, 92, true);
-        char buf[16]; snprintf(buf, sizeof buf, "%d/%d", sel + 1, N);
-        text(fontSmall(), buf, 390 - textW(fontSmall(), buf), 152);
+        tri(18 - g_view.ox * 0.5f, 92, false); tri(382 + g_view.ox * 0.5f, 92, true);
+        // Cuadro gris de abreviaturas.
+        {
+            const SDL_FRect r = R(GRID_X, GRID_Y, GRID_W, GRID_H);
+            const float k = g_view.k;
+            plat::fillRoundRect(r, 7 * k, { 200, 200, 205, 255 });
+            plat::fillRoundRect({ r.x + k, r.y + k, r.w - 2 * k, r.h - 2 * k }, 6 * k, { 30, 30, 34, 240 });
+            for (int i = 0; i < N && i < 16; i++) {
+                const SDL_FRect c = gridCell(i);
+                std::string ab = teams()[i].shortName;
+                const bool hot = i == sel;
+                if (hot) ab = std::string(1, (char)0x89) + ab + std::string(1, (char)0x89);
+                const SDL_Color col = hot || i == chosen ? SDL_Color{ 255, 255, 255, 255 } : SDL_Color{ 140, 140, 148, 255 };
+                textC(fontSmall(), ab, c.x + c.w * 0.5f, c.y + 2, 1, col);
+            }
+        }
     });
     return result;
 }
 
 // ---------------- Presentación del partido ----------------
-bool versusScreen(const std::string& title, int a, int b) {
+// humanA / humanB: -1 máquina, 0 = J1, 1 = J2 (se marca con la etiqueta como en el original).
+bool versusScreen(const std::string& title, int a, int b, int humanA = 0, int humanB = -1) {
     float t = 0; bool go = false;
     loop([&](float dt) {
         t += dt;
@@ -248,19 +266,24 @@ bool versusScreen(const std::string& title, int a, int b) {
         return true;
     }, [&] {
         drawBackPattern(t);
-        textC(fontBig(), title, 200, 14, std::min(1.0f, 380.0f / std::max(1.0f, textW(fontBig(), title))), { 255, 220, 80, 255 });
-        if (plat::Image* p = image("assets/images/hud/selectPanel.png")) {
-            blitScaled(p, SDL_Rect{ 0, 0, 192, 64 }, 16, 60, 160, 150, 220);
-            blitScaled(p, SDL_Rect{ 0, 0, 192, 64 }, 224, 60, 160, 150, 220);
-        }
-        drawCaptain(a, 96, 170, 2.0f, 20, t);
-        drawCaptain(b, 304, 170, 2.0f, 24, t);
+        if (!plat::touchControlsAvailable()) if (plat::Image* tipImg = image("assets/images/hud/tips/backTip(WIN).png")) blit(tipImg, blink(t) ? SDL_Rect{ 0, 0, 46, 18 } : SDL_Rect{ 0, 18, 46, 18 }, 6, 2);
+        textC(fontBig(), title, 200, 30, std::min(1.0f, 380.0f / std::max(1.0f, textW(fontBig(), title))));
+        plat::Image* various = image("assets/images/misc/various.png");
+        auto side = [&](int team, int human, float cx, float feet, bool red) {
+            blit(various, SDL_Rect{ red ? 51 : 16, 0, 34, 11 }, cx - 17, feet - 6);
+            drawCaptain(team, cx, feet, 1.0f, 20, t);
+            if (human >= 0) blit(various, human == 0 ? SDL_Rect{ 0, 15, 15, 10 } : SDL_Rect{ 0, 26, 16, 10 }, cx - 8, feet - 56);
+        };
+        side(a, humanA, 40, 128, false);
+        side(b, humanB, 360, 228, true);
         const TeamDef& A = teams()[a];
         const TeamDef& B = teams()[b];
-        textC(fontMedium(), A.name, 96, 180, std::min(1.0f, 150 / std::max(1.0f, textW(fontMedium(), A.name))), { 120, 180, 255, 255 });
-        textC(fontMedium(), B.name, 304, 180, std::min(1.0f, 150 / std::max(1.0f, textW(fontMedium(), B.name))), { 255, 130, 120, 255 });
-        textC(fontBig(), text("versus"), 200, 112);
-        if (t > 0.6f && blink(t)) if (plat::Image* pe = image("assets/lang/images/hud/pressEnter.png")) blit(pe, SDL_Rect{ 56, 8, 400, 48 }, 0, 232);
+        const float sa = std::min(0.62f, 270.0f / std::max(1.0f, textW(fontBig(), A.name)));
+        const float sb = std::min(0.62f, 270.0f / std::max(1.0f, textW(fontBig(), B.name)));
+        text(fontBig(), A.name, 82, 112, sa);
+        textC(fontBig(), text("versus"), 200, 158);
+        text(fontBig(), B.name, 320 - textW(fontBig(), B.name, sb), 212, sb);
+        if (t > 0.6f) if (plat::Image* e = image("assets/images/hud/tips/enterTip.png")) blit(e, blink(t) ? SDL_Rect{ 0, 0, 32, 28 } : SDL_Rect{ 0, 32, 32, 28 }, 184, 262);
     });
     return go;
 }
@@ -313,10 +336,10 @@ void exhibition(MatchMode mode) {
         if (choose) {
             const int a = selectTeam(text(std::string("selectTip_") + m + "_1"), lastA, -1);
             if (a < 0) return;
-            const int b = selectTeam(text(std::string("selectTip_") + m + "_2"), lastB == a ? (a + 1) % (int)teams().size() : lastB, a);
+            const int b = selectTeam(text(std::string("selectTip_") + m + "_2"), lastB, a);
             if (b < 0) continue;
             lastA = a; lastB = b;
-            if (!versusScreen(text("vsAmistoso"), a, b)) continue;
+            if (!versusScreen(text("vsAmistoso"), a, b, mode == MODE_CPUvsCPU ? -1 : 0, mode == MODE_1Pvs2P ? 1 : -1)) continue;
         }
         MatchSetup s = baseSetup();
         s.mode = mode; s.team[0] = lastA; s.team[1] = lastB; s.title = text("vsAmistoso");
@@ -567,9 +590,10 @@ void run() {
     // Pruebas en PC: GARRA_TEST=match (CPU contra CPU), select (elegir equipo), menu (menú principal).
     if (const char* g = getenv("GARRA_TEST")) {
         if (!strcmp(g, "match")) { MatchSetup s = baseSetup(); s.mode = MODE_CPUvsCPU; s.team[0] = 3; s.team[1] = 9; playMatch(s); return; }
-        if (!strcmp(g, "select")) { selectTeam(text("selectTip_cup"), 2, -1); return; }
+        if (!strcmp(g, "select")) { selectTeam(text("selectTip_cup"), 11, -1); return; }
+        if (!strcmp(g, "rival")) { selectTeam(text("selectTip_1PvsCPU_2"), 5, 8); return; }
         if (!strcmp(g, "menu")) { mainMenu(); return; }
-        if (!strcmp(g, "versus")) { versusScreen(text("vsCalcarFinal"), 0, 5); return; }
+        if (!strcmp(g, "versus")) { versusScreen(text("vsAmistoso"), 11, 12); return; }
     }
 #endif
     splash();
