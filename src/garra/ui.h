@@ -32,6 +32,7 @@ void drawTitleLogo(float cx, float y, float w);
 // Toques/clic: se detectan en coordenadas del original.
 struct Touch {
     bool down = false, wasDown = false, tapped = false;
+    bool acceptTap = false, backTap = false;   // botones táctiles "Aceptar" y "Atrás" de los menús
     float x = 0, y = 0, sx = 0, sy = 0, tx = 0, ty = 0, maxMove = 0;
     void poll();
     bool tapIn(float rx, float ry, float rw, float rh) const { return tapped && tx >= rx && tx < rx + rw && ty >= ry && ty < ry + rh; }
@@ -39,6 +40,13 @@ struct Touch {
     bool pressIn(float rx, float ry, float rw, float rh) const { return down && sx >= rx && sx < rx + rw && sy >= ry && sy < ry + rh; }
 };
 extern Touch g_touch;
+
+// Botones táctiles de los menús (abajo a los costados, con la estética de las teclas del juego).
+extern bool g_menuButtons;
+void drawMenuButtons();
+// Aceptar / volver: teclado, mando o los botones táctiles.
+bool accept();
+bool goBack();
 
 // Lista de opciones con la barra de selección del original y el panel de información abajo.
 struct MenuItem {
@@ -64,6 +72,7 @@ template <class U, class D> void loop(U update, D draw) {
         plat::beginFrame();
         beginView();
         draw();
+        drawMenuButtons();
         plat::endFrame();
     }
 }

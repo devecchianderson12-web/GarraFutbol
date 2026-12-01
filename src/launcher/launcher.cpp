@@ -145,7 +145,6 @@ void Launcher::buildRows() {
             rows.push_back({ "Pantalla completa", [] { return std::string(onOff(settings().fullscreen)); }, toggle(&Settings::fullscreen) });
 #endif
             static const char* SHARP[3] = { "No", "Media", "Alta" };
-            rows.push_back({ "Estirar pantalla", [] { return std::string(onOff(settings().stretch)); }, toggle(&Settings::stretch) });
             rows.push_back({ "Suavizado", [] { return std::string(onOff(settings().smooth)); }, toggle(&Settings::smooth) });
             rows.push_back({ "Nitidez", [] { return std::string(SHARP[settings().sharpness % 3]); }, cycle(&Settings::sharpness, 3) });
             rows.push_back({ "Efecto TV", [] { return std::string(onOff(settings().tvEffect)); }, toggle(&Settings::tvEffect) });
@@ -153,10 +152,11 @@ void Launcher::buildRows() {
         }
         case CONTROLS:
             back = OPTIONS;
-            rows.push_back({ "Estilo", [] { return std::string(TOUCH_STYLES[settings().touchStyle % 4]); }, cycle(&Settings::touchStyle, 4) });
-            rows.push_back({ "Joystick", [] { return std::string(settings().stickType ? "Moderno" : "Clasico"); }, toggle(&Settings::stickType) });
+            rows.push_back({ "Estilo", [] { return std::string(TOUCH_STYLES[settings().touchStyle % 2]); }, cycle(&Settings::touchStyle, 2) });
+            rows.push_back({ "Joystick", [] { return std::string(settings().stickType ? "Moderno" : "Clásico"); }, toggle(&Settings::stickType) });
             rows.push_back({ "Tamaño", [] { return std::to_string(STICK_SIZES[settings().stickSize & 3]) + "%"; }, cycle(&Settings::stickSize, 4) });
-            rows.push_back({ "Color", [] { return std::string(STICK_THEMES[settings().stickTheme % 5]); }, cycle(&Settings::stickTheme, 5) });
+            if (settings().touchStyle == 0)   // XO usa los colores de la ayuda del juego
+                rows.push_back({ "Color", [] { return std::string(STICK_THEMES[settings().stickTheme % 5]); }, [this](int d) { settings().stickTheme = (settings().stickTheme + 5 + d) % 5; } });
             rows.push_back({ "Opacidad", [] { return settings().touchAlpha ? std::to_string(settings().touchAlpha) + "%" : std::string("No"); },
                              [](int d) { int& a = settings().touchAlpha; a = ((a / 25) + 5 + d) % 5 * 25; } });
             rows.push_back({ "Mapeo de botones", nullptr, [this](int) { go(MAPPING); } });
@@ -187,11 +187,11 @@ void Launcher::buildRows() {
 }
 
 // ---------------- Listas ----------------
-float rowH(int n) { return std::min(19.0f, 200.0f / std::max(1, n + 1)); }
+float rowH(int n) { return std::min(26.0f, 210.0f / std::max(1, n + 1)); }
 const float LIST_W = 300;
 float g_listShift = 0;    // la página del mando corre la lista a la izquierda
 float listX() { return 200 - LIST_W * 0.5f - g_listShift; }
-float listY0(int n) { return std::max(50.0f, (300 - (n + 1) * rowH(n)) * 0.5f + 10); }
+float listY0(int n) { return std::max(56.0f, (300 - (n + 1) * rowH(n)) * 0.5f + 16); }
 
 void Launcher::updateList() {
     if (capturing >= 0) {
@@ -206,7 +206,7 @@ void Launcher::updateList() {
     const float RH = rowH(n);
     if (plat::pressed(plat::BTN_DOWN)) { sel = (sel + 1) % (n + 1); garra::moveSound(); }
     if (plat::pressed(plat::BTN_UP)) { sel = (sel + n) % (n + 1); garra::moveSound(); }
-    bool act = plat::pressed(plat::BTN_ACCEPT);
+    bool act = garra::accept();
     int d = 0;
     if (plat::pressed(plat::BTN_RIGHT)) d = 1;
     if (plat::pressed(plat::BTN_LEFT)) d = -1;
@@ -221,9 +221,9 @@ void Launcher::updateList() {
     } else if (act || (d && rows[sel].value)) {
         garra::click();
         rows[sel].change(act ? 1 : d);
-        if (!hasNext) { settings().apply(); settings().save(); }
+        if (!hasNext) { settings().apply(); settings().save(); if (page == CONTROLS) { const int keep = sel; buildRows(); sel = std::min(keep, (int)rows.size()); } }
     }
-    if (!hasNext && plat::pressed(plat::BTN_BACK)) { garra::click(); go(back, 0); }
+    if (!hasNext && garra::goBack()) { garra::click(); go(back, 0); }
 }
 
 void Launcher::backdrop() {
@@ -257,7 +257,7 @@ void Launcher::drawList() {
         const float y = y0 + i * RH + (last ? 6 : 0);
         const float w = last ? 130 : LIST_W, bx = last ? 200 - g_listShift - 65 : x;
         if (bar) blitScaled(bar, SDL_Rect{ 0, hot ? 0 : 24, 256, 24 }, bx, y, w, RH - 2, hot ? 255 : 190);
-        const float sc = (RH - 2) >= 17 ? 1.0f : (RH - 2) / 17.0f;
+        const float sc = std::min(0.8f, (RH - 8) / 16.0f);
         const float ty = y + (RH - 2 - 16 * sc) * 0.5f;
         if (last) { textC(fontMedium(), "Volver", 200 - g_listShift, ty, sc, hot ? WHITE : SDL_Color{ 190, 205, 235, 255 }); continue; }
         text(fontMedium(), T(rows[i].label.c_str()), x + 8, ty, sc, hot ? WHITE : SDL_Color{ 190, 205, 235, 255 });
@@ -281,7 +281,7 @@ void Launcher::drawList() {
 // ---------------- Mapeo de botones táctiles ----------------
 void Launcher::updateMapping() {
     if (g_touch.tapIn(200 - 140, 140, 130, 24)) { garra::click(); plat::touchLayoutReset(); }
-    else if (g_touch.tapIn(210, 140, 130, 24) || plat::pressed(plat::BTN_BACK) || plat::pressed(plat::BTN_ACCEPT)) {
+    else if (g_touch.tapIn(210, 140, 130, 24) || garra::goBack() || garra::accept()) {
         garra::click();
         go(CONTROLS, 5);   // al salir se guarda la posición de los botones
     }
@@ -328,6 +328,7 @@ void runLauncher() {
     settings().load();
     settings().apply();
     plat::setCursorMenus(true);
+    plat::setTouchOverlay(false);   // en los menús se toca la pantalla (y los botones Aceptar / Atrás)
     garra::run();
     plat::stopMusic();
 }

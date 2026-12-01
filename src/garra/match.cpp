@@ -1160,6 +1160,11 @@ void Match::updatePause() {
     if (!pauseConfirm) {
         if (r == 0) paused = false;
         else if (r == 1) {
+            // Foto del partido sin el cartel de pausa para el fondo de las opciones.
+            plat::beginFrame();
+            beginView();
+            drawWorld();
+            drawHud();
             plat::captureBackdrop();
             vc::runOptionsMenu();
             plat::clearBackdrop();
@@ -1179,6 +1184,7 @@ void Match::draw() {
 }
 
 MatchResult Match::run() {
+    g_menuButtons = false;   // en el partido están los controles táctiles
     plat::setTouchOverlay(true);
     plat::setTouchShoot(true);
     plat::playMusic("assets/audio/music/tribunaNormal.ogg");
@@ -1192,6 +1198,7 @@ MatchResult Match::run() {
         return true;
     }, [&] { draw(); });
     plat::setTouchOverlay(false);
+    g_menuButtons = true;
     plat::stopMusic();
     MatchResult r;
     r.goals[0] = tm[0].goals; r.goals[1] = tm[1].goals; r.quit = quit || plat::quitRequested();

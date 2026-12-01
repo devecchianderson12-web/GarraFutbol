@@ -51,8 +51,8 @@ bool titleScreen() {
     plat::playMusic("assets/audio/music/garra_soccer_intro.ogg", false);
     loop([&](float dt) {
         t += dt;
-        if (t > 0.5f && (plat::pressed(plat::BTN_ACCEPT) || plat::pressed(plat::BTN_START) || g_touch.tapped)) { click(); go = true; return false; }
-        if (plat::pressed(plat::BTN_BACK)) return false;
+        if (t > 0.5f && (accept() || plat::pressed(plat::BTN_START) || g_touch.tapped)) { click(); go = true; return false; }
+        if (goBack()) return false;
         return true;
     }, [&] {
         plat::fillScreen({ 255, 255, 255, 255 });
@@ -70,8 +70,8 @@ void showHelp(const std::vector<std::string>& pages) {
         plat::Image* img = image("assets/lang/images/help/" + pages[i] + ".png");
         loop([&](float dt) {
             t += dt;
-            if (t > 0.2f && (plat::pressed(plat::BTN_ACCEPT) || g_touch.tapped)) { click(); return false; }
-            if (plat::pressed(plat::BTN_BACK)) { click(); back = true; return false; }
+            if (t > 0.2f && (accept() || g_touch.tapped)) { click(); return false; }
+            if (goBack()) { click(); back = true; return false; }
             return true;
         }, [&] {
             drawBackPattern(t);
@@ -111,7 +111,7 @@ void credits() {
     loop([&](float dt) {
         t += dt;
         scroll += dt * (plat::held(plat::BTN_ACCEPT) || g_touch.down ? 90.0f : 28.0f);
-        if (plat::pressed(plat::BTN_BACK) || scroll > total + 20) return false;
+        if (goBack() || scroll > total + 20) return false;
         return true;
     }, [&] {
         drawBackPattern(t);
@@ -170,8 +170,8 @@ int selectTeam(const std::string& tip, int start, int exclude) {
             do sel = (sel + d + N) % N; while (sel == exclude);
             slide = (float)d * 40; moveSound();
         }
-        if (plat::pressed(plat::BTN_ACCEPT) || g_touch.tapIn(70, 0, 260, 230) || g_touch.tapIn(70, 255, 260, 45)) { click(); result = sel; return false; }
-        if (plat::pressed(plat::BTN_BACK)) { click(); result = -1; return false; }
+        if (accept() || g_touch.tapIn(70, 0, 260, 230) || g_touch.tapIn(70, 255, 260, 45)) { click(); result = sel; return false; }
+        if (goBack()) { click(); result = -1; return false; }
         return true;
     }, [&] {
         drawBackPattern(t);
@@ -243,8 +243,8 @@ bool versusScreen(const std::string& title, int a, int b) {
     float t = 0; bool go = false;
     loop([&](float dt) {
         t += dt;
-        if (t > 0.6f && (plat::pressed(plat::BTN_ACCEPT) || plat::pressed(plat::BTN_START) || g_touch.tapped)) { click(); go = true; return false; }
-        if (plat::pressed(plat::BTN_BACK)) { click(); return false; }
+        if (t > 0.6f && (accept() || plat::pressed(plat::BTN_START) || g_touch.tapped)) { click(); go = true; return false; }
+        if (goBack()) { click(); return false; }
         return true;
     }, [&] {
         drawBackPattern(t);
@@ -351,7 +351,7 @@ void winnerScreen(int team, bool fresh) {
     float t = 0;
     loop([&](float dt) {
         t += dt;
-        if (t > 0.8f && (plat::pressed(plat::BTN_ACCEPT) || plat::pressed(plat::BTN_BACK) || g_touch.tapped)) { click(); return false; }
+        if (t > 0.8f && (accept() || goBack() || g_touch.tapped)) { click(); return false; }
         return true;
     }, [&] {
         drawBackPattern(t);

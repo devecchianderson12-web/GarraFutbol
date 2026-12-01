@@ -1460,12 +1460,12 @@ static float g_stickScale = 1.0f;
 static int g_stickTheme = 0;
 static bool g_stickModern = false;
 static bool g_btn3d = true;
-static int g_touchStyle = 3;    // 0 Brillante, 1 Plano, 2 Aro dorado, 3 Garra (teclas verdes: data/ui/touch_garra_*.png)
+static int g_touchStyle = 3;    // 0 Brillante, 1 Plano, 2 Aro dorado, 3 Garra (data/ui/touch_garra_*.png), 4 XO (teclas de la ayuda: touch_xo_*.png)
 void setTouchStick(int sizePercent, int theme, int type, int style) {
     g_stickScale = std::max(50, std::min(sizePercent, 200)) / 100.0f;
     g_stickTheme = theme;
     g_stickModern = type == 1;
-    g_touchStyle = std::max(0, std::min(style, 3));
+    g_touchStyle = std::max(0, std::min(style, 4));
     g_btn3d = g_touchStyle == 0;
 }
 // Estado visual: mientras un dedo controla el joystick, la perilla sigue al dedo (la base queda fija).
@@ -1848,20 +1848,22 @@ static void recolor(SDL_Surface* s, int theme, bool knob) {
 // ---- Estilo "Garra": teclas verdes redondeadas del juego (cruceta de 4 teclas, botones S y X) ----
 // Con otro color elegido, el verde de las teclas pasa a ese tono (el blanco y los bordes se conservan).
 enum { TG_UP, TG_DOWN, TG_LEFT, TG_RIGHT, TG_S, TG_X, TG_PAUSE, TG_BACK, TG_COUNT };
-static SDL_Texture* g_garra[5][TG_COUNT];
-static bool g_garraTried[5][TG_COUNT];
+// Estilo "XO" (4): las teclas tal cual aparecen en la ayuda del juego, sin cambiarles el color.
+static SDL_Texture* g_garra[6][TG_COUNT];
+static bool g_garraTried[6][TG_COUNT];
 static SDL_Texture* garraTexture(int part) {
-    const int th = (unsigned)g_stickTheme < 5 ? g_stickTheme : 0;
+    const bool xo = g_touchStyle == 4;
+    const int th = xo ? 5 : (unsigned)g_stickTheme < 5 ? g_stickTheme : 0;
     if (g_garraTried[th][part]) return g_garra[th][part];
     g_garraTried[th][part] = true;
     static const char* PART[TG_COUNT] = { "up", "down", "left", "right", "s", "x", "pause", "back" };
-    auto data = assetRead(std::string("data/ui/touch_garra_") + PART[part] + ".png");
+    auto data = assetRead(std::string(xo ? "data/ui/touch_xo_" : "data/ui/touch_garra_") + PART[part] + ".png");
     SDL_Surface* raw = data.empty() ? nullptr : IMG_Load_RW(SDL_RWFromConstMem(data.data(), (int)data.size()), 1);
     if (!raw) return nullptr;
     SDL_Surface* s = SDL_ConvertSurfaceFormat(raw, SDL_PIXELFORMAT_RGBA32, 0);
     SDL_FreeSurface(raw);
     if (!s) return nullptr;
-    if (th != 1) {   // 1 = Lima: el verde original de las teclas
+    if (th != 1 && th != 5) {   // 1 = Lima: el verde original de las teclas
         static const float HUE[5] = { 0, 115, 192, 28, 0 };
         Uint32* px = (Uint32*)s->pixels;
         for (int y = 0; y < s->h; y++)
@@ -1882,7 +1884,7 @@ static SDL_Texture* garraTexture(int part) {
     }
     SDL_Texture* t = SDL_CreateTextureFromSurface(g_ren, s);
     SDL_FreeSurface(s);
-    if (t) { SDL_SetTextureBlendMode(t, SDL_BLENDMODE_BLEND); SDL_SetTextureScaleMode(t, SDL_ScaleModeLinear); }
+    if (t) { SDL_SetTextureBlendMode(t, SDL_BLENDMODE_BLEND); SDL_SetTextureScaleMode(t, xo ? SDL_ScaleModeNearest : SDL_ScaleModeLinear); }
     g_garra[th][part] = t;
     return t;
 }
@@ -2011,23 +2013,47 @@ static void drawTouchOverlay() {
     auto pressedVis = [](int i) { return g_tbDown[i] || g_mapDrag == i; };
 
     // Estilo Garra: cruceta de cuatro teclas y botones redondos S (patear/barrer) y X (pasar/cambiar).
-    if (g_touchStyle == 3 && garraTexture(TG_UP)) {
+    if (g_touchStyle >= 3 && garraTexture(TG_UP)) {
         auto key = [&](int part, float cx, float cy, float size, bool down) {
             SDL_Texture* t = garraTexture(part);
             if (!t) return;
-            const float sz = size * (down ? 0.9f : 1.0f);
-            const SDL_FRect d = { cx - sz * 0.5f, cy - sz * 0.5f + (down ? sz * 0.05f : 0), sz, sz };
+            int tw = 1, thh = 1; SDL_QueryTexture(t, nullptr, nullptr, &tw, &thh);
+            const float sz = size * (down ? 0.9f : 1.0f), szh = sz * thh / std::max(1, tw);
+            const SDL_FRect d = { cx - sz * 0.5f, cy - szh * 0.5f + (down ? sz * 0.05f : 0), sz, szh };
             SDL_SetTextureAlphaMod(t, down ? HOT : AS(235));
             const Uint8 lit = down ? 200 : 255;
             SDL_SetTextureColorMod(t, lit, lit, lit);
             SDL_RenderCopyF(g_ren, t, nullptr, &d);
         };
-        const TouchBtn& d = b[TB_DPAD];
-        const float off = d.r * 0.62f, ks = d.r * 0.74f;
-        key(TG_UP, d.x, d.y - off, ks, g_dpad[2]);
-        key(TG_DOWN, d.x, d.y + off, ks, g_dpad[3]);
-        key(TG_LEFT, d.x - off, d.y, ks, g_dpad[0]);
-        key(TG_RIGHT, d.x + off, d.y, ks, g_dpad[1]);
+        if (g_stickModern) {
+            // Joystick moderno con los colores de las teclas: aro y una perilla que sigue al dedo.
+            TouchBtn j = b[TB_DPAD];
+            if (g_stickActive) { j.x = g_stickBase.x; j.y = g_stickBase.y; }
+            const bool xo = g_touchStyle == 4;
+            const SDL_Color green = xo || g_stickTheme == 1 ? SDL_Color{ 40, 176, 40, 255 } : th.ring;
+            const SDL_Color dark = { 8, 30, 8, 255 };
+            geoCircle(j.x, j.y, 0, j.r, A({ 0, 0, 0, 90 }));
+            geoCircle(j.x, j.y, j.r - 6.0f, j.r, Ca(dark, 220));
+            geoCircle(j.x, j.y, j.r - 4.5f, j.r - 1.5f, Ca(green, g_stickActive ? 235 : 190));
+            const float kr = j.r * 0.45f, maxOff = j.r - kr * 0.6f;
+            float kx = j.x, ky = j.y;
+            if (g_stickActive) {
+                float ox = g_stickKnob.x - j.x, oy = g_stickKnob.y - j.y, ol = std::sqrt(ox * ox + oy * oy);
+                if (ol > maxOff) { ox *= maxOff / ol; oy *= maxOff / ol; }
+                kx += ox; ky += oy;
+            }
+            geoCircle(kx + 1.0f, ky + 3.0f, 0, kr, A({ 0, 0, 0, 110 }));
+            geoCircle(kx, ky, 0, kr, Ca(dark, 245));
+            geoRadial(kx, ky, kr - 2.5f, kr - 2.5f, kx - kr * 0.3f, ky - kr * 0.35f, Ca(mixColor(green, white, g_stickActive ? 0.45f : 0.3f), 245), Ca(mixColor(green, black, 0.35f), 245));
+            geoRadial(kx, ky - kr * 0.4f, kr * 0.55f, kr * 0.3f, kx - kr * 0.1f, ky - kr * 0.5f, Ca(white, 110), Ca(white, 0));
+        } else {
+            const TouchBtn& d = b[TB_DPAD];
+            const float off = d.r * 0.62f, ks = d.r * 0.74f;
+            key(TG_UP, d.x, d.y - off, ks, g_dpad[2]);
+            key(TG_DOWN, d.x, d.y + off, ks, g_dpad[3]);
+            key(TG_LEFT, d.x - off, d.y, ks, g_dpad[0]);
+            key(TG_RIGHT, d.x + off, d.y, ks, g_dpad[1]);
+        }
         key(TG_S, b[TB_JUMP].x, b[TB_JUMP].y, b[TB_JUMP].r * 2.2f, pressedVis(TB_JUMP));
         if (g_touchShoot) key(TG_X, b[TB_SHOOT].x, b[TB_SHOOT].y, b[TB_SHOOT].r * 2.2f, pressedVis(TB_SHOOT));
         key(TG_PAUSE, b[TB_PAUSE].x, b[TB_PAUSE].y, b[TB_PAUSE].r * 2.3f, pressedVis(TB_PAUSE));

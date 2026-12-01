@@ -6,17 +6,38 @@ namespace garra {
 
 View g_view;
 Touch g_touch;
+bool g_menuButtons = true;
+
+static bool menuButtonsShown() { return g_menuButtons && plat::touchControlsAvailable(); }
+static SDL_FRect backRect() { return { -g_view.ox + 6, 300 - 34, 62, 28 }; }
+static SDL_FRect acceptRect() { return { 400 + g_view.ox - 68, 300 - 34, 62, 28 }; }
+static bool inRect(const SDL_FRect& r, float x, float y) { return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; }
+
+bool accept() { return plat::pressed(plat::BTN_ACCEPT) || g_touch.acceptTap; }
+bool goBack() { return plat::pressed(plat::BTN_BACK) || g_touch.backTap; }
+
+// Tecla verde redondeada como las de la ayuda del juego, con texto blanco.
+static void greenKey(const SDL_FRect& r, const std::string& label, bool down) {
+    const float k = g_view.k;
+    SDL_FRect f = R(r.x, r.y + (down ? 2 : 0), r.w, r.h - 2);
+    plat::fillRoundRect({ f.x, f.y + 3 * k, f.w, f.h }, 8 * k, { 4, 24, 4, 220 });          // sombra / lateral
+    plat::fillRoundRect(f, 8 * k, { 8, 40, 8, 255 });                                         // contorno
+    plat::fillRoundRect({ f.x + 1.5f * k, f.y + 1.5f * k, f.w - 3 * k, f.h - 3 * k }, 7 * k, down ? SDL_Color{ 20, 120, 20, 255 } : SDL_Color{ 30, 160, 30, 255 });
+    plat::fillRoundRect({ f.x + 3 * k, f.y + 2.5f * k, f.w - 6 * k, (f.h - 6 * k) * 0.45f }, 5 * k, { 120, 235, 110, down ? (Uint8)90 : (Uint8)150 });   // brillo
+    fontSmall().drawCentered(label, f.x + f.w * 0.5f, f.y + (f.h - 8 * k) * 0.5f, k, { 255, 255, 255, 255 });
+}
+
+void drawMenuButtons() {
+    if (!menuButtonsShown()) return;
+    const SDL_FRect b = backRect(), a = acceptRect();
+    greenKey(b, decodeText("Atrás"), g_touch.down && inRect(b, g_touch.sx, g_touch.sy));
+    greenKey(a, "Aceptar", g_touch.down && inRect(a, g_touch.sx, g_touch.sy));
+}
 
 void beginView() {
-    if (vc::settings().stretch) {
-        plat::setView43(true, 512);
-        g_view.k = 384.0f / 300.0f;
-        g_view.w = 400;
-    } else {
-        plat::setView43(false, plat::SCREEN_W);
-        g_view.k = plat::SCREEN_H / 300.0f;
-        g_view.w = plat::SCREEN_W / g_view.k;
-    }
+    plat::setView43(false, plat::SCREEN_W);
+    g_view.k = plat::SCREEN_H / 300.0f;
+    g_view.w = plat::SCREEN_W / g_view.k;
     g_view.ox = (g_view.w - 400) * 0.5f;
 }
 
@@ -57,10 +78,12 @@ void drawBackPattern(float t) {
     plat::Image* p = image("assets/images/hud/backPattern.png");
     if (!p) { plat::fillScreen({ 0, 40, 110, 255 }); return; }
     plat::fillScreen({ 0, 51, 128, 255 });
-    const float off = std::fmod(t * 12.0f, 256.0f);
-    const float x0 = -g_view.ox - 256 - off, y0 = -256 + off * 0.5f;
-    for (float y = y0; y < 300; y += 256)
-        for (float x = x0; x < g_view.w - g_view.ox; x += 256) blit(p, SDL_Rect{ 0, 0, 256, 256 }, x, y);
+    // La baldosa del dibujo ocupa 150x162 dentro de la imagen de 256x256.
+    const float TW = 150, TH = 162;
+    const float ox = std::fmod(t * 12.0f, TW), oy = std::fmod(t * 6.0f, TH);
+    const float x0 = -g_view.ox - TW + ox - std::fmod(-g_view.ox, TW), y0 = -TH + oy;
+    for (float y = y0; y < 300; y += TH)
+        for (float x = x0; x < g_view.w - g_view.ox; x += TW) blitScaled(p, SDL_Rect{ 0, 0, 150, 162 }, x, y, TW + 0.6f, TH + 0.6f);
 }
 
 void drawTitleLogo(float cx, float y, float w) {
@@ -77,20 +100,23 @@ void Touch::poll() {
     float px, py;
     down = plat::pointerDown(&px, &py);
     if (down) {
-        if (vc::settings().stretch) { px = px / plat::SCREEN_W * 400; py = py / plat::SCREEN_H * 300; }
-        else { px = px / g_view.k - g_view.ox; py = py / g_view.k; }
+        px = px / g_view.k - g_view.ox; py = py / g_view.k;
         if (!wasDown) { sx = px; sy = py; maxMove = 0; }
         x = px; y = py;
         maxMove = std::max(maxMove, std::hypot(px - sx, py - sy));
     } else if (wasDown && maxMove < 18) { tapped = true; tx = sx; ty = sy; }
     wasDown = down;
+    acceptTap = backTap = false;
+    if (tapped && menuButtonsShown()) {
+        if (inRect(backRect(), tx, ty)) { backTap = true; tapped = false; }
+        else if (inRect(acceptRect(), tx, ty)) { acceptTap = true; tapped = false; }
+    }
 }
 
 bool Touch::hoverIn(float rx, float ry, float rw, float rh) const {
     float hx, hy;
     if (!plat::pointerHover(&hx, &hy)) return false;
-    if (vc::settings().stretch) { hx = hx / plat::SCREEN_W * 400; hy = hy / plat::SCREEN_H * 300; }
-    else { hx = hx / g_view.k - g_view.ox; hy = hy / g_view.k; }
+    hx = hx / g_view.k - g_view.ox; hy = hy / g_view.k;
     static float lx = -1, ly = -1;
     const bool moved = hx != lx || hy != ly;
     lx = hx; ly = hy;
@@ -143,10 +169,10 @@ int menuList(const std::vector<MenuItem>& items, int& sel, float y0, bool* cance
         if ((g_touch.hoverIn(200 - BW * 0.5f, y, BW, RH) || g_touch.pressIn(200 - BW * 0.5f, y, BW, RH)) && sel != i) sel = i;
         if (g_touch.tapIn(200 - BW * 0.5f, y, BW, RH)) { sel = i; click(); return i; }
     }
-    if (plat::pressed(plat::BTN_ACCEPT)) {
+    if (accept()) {
         if (sel >= 0 && sel < n && items[sel].enabled) { click(); return sel; }
     }
-    if (plat::pressed(plat::BTN_BACK) && cancel) { click(); *cancel = true; }
+    if (goBack() && cancel) { click(); *cancel = true; }
     return -1;
 }
 

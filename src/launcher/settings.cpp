@@ -11,20 +11,20 @@ namespace vc {
 
 const int STICK_SIZES[4] = { 75, 100, 125, 150 };
 const char* const STICK_THEMES[5] = { "Rojo", "Verde", "Cian", "Fuego", "Blanco" };
-const char* const TOUCH_STYLES[4] = { "Brillante", "Plano", "Aro dorado", "Garra" };
+const char* const TOUCH_STYLES[2] = { "Garra", "XO" };
 
 Settings& settings() { static Settings s; return s; }
 
 // Se guarda como texto "clave=valor" para poder agregar opciones sin romper los guardados viejos.
-static const char* HEADER = "GarraFutbol 1";
+static const char* HEADER = "GarraFutbol 2";
 
 struct Field { const char* key; int Settings::* ptr; int lo, hi; };
 static const Field FIELDS[] = {
     { "music", &Settings::music, 0, 100 }, { "sfx", &Settings::sfx, 0, 100 },
     { "fullscreen", &Settings::fullscreen, 0, 1 }, { "smooth", &Settings::smooth, 0, 1 },
-    { "sharpness", &Settings::sharpness, 0, 2 }, { "tv", &Settings::tvEffect, 0, 1 }, { "stretch", &Settings::stretch, 0, 1 },
+    { "sharpness", &Settings::sharpness, 0, 2 }, { "tv", &Settings::tvEffect, 0, 1 },
     { "stickType", &Settings::stickType, 0, 1 },
-    { "touchStyle", &Settings::touchStyle, 0, 3 }, { "stickSize", &Settings::stickSize, 0, 3 },
+    { "touchStyle", &Settings::touchStyle, 0, 1 }, { "stickSize", &Settings::stickSize, 0, 3 },
     { "touchColor", &Settings::stickTheme, 0, 4 }, { "touchAlpha", &Settings::touchAlpha, 0, 100 },
     { "matchMinutes", &Settings::matchMinutes, 3, 15 }, { "gameSpeed", &Settings::gameSpeed, 0, 3 },
     { "hardHeader", &Settings::hardHeader, 0, 1 }, { "cupTeam", &Settings::cupTeam, -1, 15 },
@@ -68,9 +68,9 @@ void Settings::apply() const {
     plat::setTvEffect(tvEffect != 0);
     plat::setImageQuality(sharpness, false);
     plat::setTouchOpacity(touchAlpha);
-    plat::setTouchStick(STICK_SIZES[stickSize & 3], stickTheme, stickType, touchStyle);
+    plat::setTouchStick(STICK_SIZES[stickSize & 3], stickTheme, stickType, touchStyle == 1 ? 4 : 3);
     plat::setTouchLayout(touchPos);
-    plat::setStretch(stretch != 0);
+    plat::setStretch(false);   // el juego ya ocupa toda la pantalla (muestra más cancha a los costados)
 }
 
 }
