@@ -1,6 +1,7 @@
 #include "res.h"
 #include <SDL_image.h>
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -244,14 +245,16 @@ const MenuPage* menuPage(const std::string& name) {
         const XNode* def = x.kid("data") ? x.kid("data")->kid("menuDefinition") : nullptr;
         if (!def) return nullptr;
         // Las páginas están anidadas solo por sangría: se recorren todas en profundidad.
+        // "option0", "option1"... son opciones; "options" es una página.
+        auto isOption = [](const std::string& n) { return n.size() > 6 && n.compare(0, 6, "option") == 0 && isdigit((unsigned char)n[6]); };
         std::vector<const XNode*> todo{ def };
         while (!todo.empty()) {
             const XNode* n = todo.back(); todo.pop_back();
             for (auto& k : n->kids) {
-                if (k.name.compare(0, 6, "option") == 0) continue;
+                if (isOption(k.name)) continue;
                 MenuPage p; p.name = k.name; p.cancel = decodeText(k.get("cancel"));
                 for (auto& o : k.kids)
-                    if (o.name.compare(0, 6, "option") == 0)
+                    if (isOption(o.name))
                         p.options.push_back({ decodeText(o.get("textKey")), decodeText(o.get("info")), o.get("link"), o.get("action"),
                                               o.get("condFlag"), o.get("sublink") });
                 pages[k.name] = p;

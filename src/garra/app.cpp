@@ -479,6 +479,9 @@ void mainMenu() {
         // sublink = optionN: en la página nueva queda elegida esa opción.
         if (sub.size() > 6) sel = std::max(0, std::min((int)entries.size() - 1, atoi(sub.c_str() + 6)));
     };
+#ifdef HOST
+    if (const char* gp = getenv("GARRA_PAGE")) go(gp, "");
+#endif
     std::vector<std::string> pendingHelp;
     std::string pending;
     auto update = [&](float dt) {
