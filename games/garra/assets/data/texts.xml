@@ -1,0 +1,75 @@
+<data>
+	<texts>
+		<node key="info_captain" text="Capit\an: " />
+		<node key="info_formation" text="Formaci\on: " />
+		<node key="info_general" text="Info: " />
+		<node key="info_theGood" text="Lo bueno: " />
+		<node key="info_theBad" text="Lo malo: " />
+		
+		<node key="ball_icon" text="\C" />
+		
+		<node key="stat_attack" 	text=" Ataque:" />
+		<node key="stat_medium" 	text="  Medio:" />
+		<node key="stat_defense" 	text="Defensa:" />
+		<node key="stat_goalkeeper" text=" Golero:" />
+		
+		<node key="gameSpeed_Slow" 		text="Lento" />
+		<node key="gameSpeed_Normal" 	text="Normal" />
+		<node key="gameSpeed_Fast" 		text="R\apido" />
+		<node key="gameSpeed_SuperFast" text="Recontra r\apido" />
+		
+		<node key="menuHud_Minutes" text=" Minutos" />
+		
+		<node key="pause_continue" 	text=" \!Seguir jugando! " />
+		<node key="pause_exit" 		text=" Salir del partido " />
+		<node key="pause_exit_yes" 	text=" Si, quiero salir " />
+		<node key="pause_exit_no" 	text=" Mejor no... " />
+		
+		<node key="goal_separator" 	text="-" />
+		
+		
+		<node key="calcarCup_win"	text="\!Ganaste!" />
+		<node key="calcarCup_draw"	text="Empate" />
+		<node key="calcarCup_fail" 	text="Perdiste" />
+		
+		<node key="1PvsCPU_win"		text="\!Ganaste!" />
+		<node key="1PvsCPU_draw"	text="\¡Empate!" />
+		<node key="1PvsCPU_fail" 	text="Perdiste" />
+		<node key="1Pvs2P_win"	 	text="\!Gan\o J1!" />
+		<node key="1Pvs2P_draw"	 	text="\!Empate!" />
+		<node key="1Pvs2P_fail"	 	text="\!Gan\o J2!" />
+		<node key="CPUvsCPU_win" 	text="\!Gan\o CPU1!" />
+		<node key="CPUvsCPU_draw"	text="\!Empate!" />
+		<node key="CPUvsCPU_fail"	text="\!Gan\o CPU2!" />
+		
+		<node key="generic_team_win_prev"	text="\!Gan\o " />
+		<node key="generic_team_win_next"	text="!" />
+		
+		<node key="pressEnter"		text="\!Apret\a ENTER para comenzar!" />
+		
+		<node key="versus"				text="vs" />
+		<node key="vsAmistoso"			text="Amistoso" />
+		<node key="vsCalcarOther"		text="Eliminatorias " />
+		<node key="vsCalcarOctavos"		text="Octavos de final" />
+		<node key="vsCalcarCuartos"		text="Cuartos de final" />
+		<node key="vsCalcarSemiFinal"	text="\!Semifinal!" />
+		<node key="vsCalcarFinal"		text="\!Final!" />
+		
+		<node key="CalcarCupVictory"	text="\!Ganaste la copa Calcar!" />
+		<node key="CalcarCupCongrats"	text="\!Felicidades!" />
+		
+		<node key="CalcarCupStartNew"	text="Si eleg\is empezar una nueva Copa Calcar ahora, tu progreso anterior se perder\a..."  />
+		<node key="CalcarCupStartNewB"	text="vs " />
+		
+		<node key="selectTip_cup"			text="Eleg\i tu equipo." />
+		<node key="selectTip_1PvsCPU_1"		text="Eleg\i tu equipo." />
+		<node key="selectTip_1PvsCPU_2"		text="Ahora eleg\i tu rival." />
+		<node key="selectTip_1Pvs2P_1"		text="Eleg\i el equipo del jugador 1." />
+		<node key="selectTip_1Pvs2P_2"		text="Ahora eleg\i el equipo del jugador 2." />
+		<node key="selectTip_CPUvsCPU_1"	text="Eleg\i un equipo." />
+		<node key="selectTip_CPUvsCPU_2"	text="Ahora eleg\i el otro." />
+
+		<node key="credits"	text="Cr\editos" />
+		
+	</texts>
+</data>

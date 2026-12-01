@@ -1,0 +1,83 @@
+<data>
+	<colors>
+		
+		
+		<originalColors>
+			<hair 	c1 = "561D00" c2 = "994E00" />
+			<skin	c1 = "EA9E22" c2 = "F7D8A5" />
+			<eyes	c1 = "002A88" c2 = "155FD9" />
+			<tShirt	c1 = "B53120" c2 = "FF8170" />
+			<short	c1 = "0C4800" c2 = "388700" />
+			<tights c1 = "80002D" c2 = "D10069" />
+			<gloves c1 = "5C007E" c2 = "A01ACC" />
+		</originalColors>
+		<!-- Nota: "originalColors" son los colores que existen originalmente en el imagen.
+			Osea, son los colores a reemplazar.		 -->
+
+		<!-- Colores disponibles para el pelo. -->
+		<hairColors>
+			<brown	 	c1 = "561D00" c2 = "994E00" />
+			<blond		c1 = "BCBE00" c2 = "E4E594" />
+			<black		c1 = "000000" c2 = "4F4F4F" />
+			<red		c1 = "B53120" c2 = "FF8170" />
+			<green		c1 = "0C4800" c2 = "388700" />
+			<blue		c1 = "002A88" c2 = "155FD9" />
+			<gray		c1 = "4F4F4F" c2 = "ADADAD" />
+			<white		c1 = "ADADAD" c2 = "FFFFFF" />
+			<purple 	c1 = "80002D" c2 = "D10069" />
+			<violet 	c1 = "5C007E" c2 = "A01ACC" />
+			<orange 	c1 = "994E00" c2 = "EA9E22" />
+			<skyBlue	c1 = "64B0FF" c2 = "C0DFFF" />
+			<pink		c1 = "FF6ECC" c2 = "FFC4EA" />
+			<gold		c1 = "6B6D00" c2 = "BCBE00" />
+			<aqua		c1 = "00404D" c2 = "007C8D" />
+			<fire		c1 = "B53120" c2 = "EA9E22" />
+			<turquoise	c1 = "008F32" c2 = "45E082" />
+		</hairColors>
+
+		<!-- Colores disponibles para la piel. -->
+		<skinColors>
+			<white		c1 = "EA9E22" c2 = "F7D8A5" />
+			<brown		c1 = "976E2B" c2 = "DAAC62" />
+			<black		c1 = "5B421A" c2 = "B27E2A" />
+			<red		c1 = "FF8170" c2 = "FFCCC5" />
+			<palid		c1 = "F2AFA6" c2 = "F9E8E6" />
+		</skinColors>
+
+		<!-- Colores disponibles para los ojos. -->
+		<eyeColors>
+			<blue	c1 = "002A88" c2 = "155FD9" />
+			<green	c1 = "0C4800" c2 = "388700" />
+			<brown	c1 = "5B421A" c2 = "B27E2A" />
+			<black	c1 = "000000" c2 = "4F4F4F" />
+			<yellow	c1 = "6B6D00" c2 = "BCBE00" />
+			<gray	c1 = "4F4F4F" c2 = "ADADAD" />
+			<aqua	c1 = "00404D" c2 = "007C8D" />
+			<fire	c1 = "B53120" c2 = "EA9E22" />
+		</eyeColors>
+
+		<!-- Colores disponibles para las ropas.
+			(Camiseta, Short y medias)
+		 -->
+		<basicColors>
+			<red		c1 = "B53120" c2 = "FF8170" />
+			<green		c1 = "0C4800" c2 = "388700" />
+			<blue		c1 = "002A88" c2 = "155FD9" />
+			<black  	c1 = "000000" c2 = "4F4F4F" />
+			<gray		c1 = "4F4F4F" c2 = "ADADAD" />
+			<white		c1 = "ADADAD" c2 = "FFFFFF" />
+			<purple 	c1 = "80002D" c2 = "D10069" />
+			<violet 	c1 = "5C007E" c2 = "A01ACC" />
+			<orange 	c1 = "994E00" c2 = "EA9E22" />
+			<skyBlue	c1 = "64B0FF" c2 = "C0DFFF" />
+			<pink		c1 = "FF6ECC" c2 = "FFC4EA" />
+			<yellow		c1 = "BCBE00" c2 = "E4E594" />
+			<gold		c1 = "6B6D00" c2 = "BCBE00" />
+			<brown	 	c1 = "561D00" c2 = "994E00" />
+			<aqua		c1 = "00404D" c2 = "007C8D" />
+			<fire		c1 = "B53120" c2 = "EA9E22" />
+			<turquoise	c1 = "008F32" c2 = "45E082" />
+		</basicColors>
+	
+	</colors>
+</data>

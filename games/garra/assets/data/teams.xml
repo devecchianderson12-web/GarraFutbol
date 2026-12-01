@@ -1,0 +1,2924 @@
+<data>
+	<teams>
+
+		<M_batoviFC 
+			category = 1
+			name = "Batovi FC" 
+			shortName = "BAT" 
+			captain = 10 
+			formation = "433"
+			tshirt = "black"
+			short = "black"
+			socks = "white"
+			goalKeeperTshirt = "white"
+			goalKeeperShort = "black"
+			goalKeeperSocks = "black"
+			goalKeeperGloves = "white"
+			info = "Son todos de madera, entraron al torneo a dedo."
+			advantages = "Algunos jugadores no juegan tan mal."
+			disadvantages = "La gran mayor\ia juegan horrible."
+			offense = 1
+			middle = 1
+			defense = 1
+			goalKeeper = 1
+		>
+		
+			<players>
+			
+				<Number1
+					name  = "Seba"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 0.5
+					speed       = 0.6
+					marking     = 0.5
+					drivingFail = 2
+					block       = 0.7
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number2
+					name  = "Roberto"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1.4
+					marking     = 1.6
+					drivingFail = 1.2
+					block       = 1
+					power	    = 1.1
+					inaccuracy  = 4
+				/>
+				
+				<Number3
+					name  = "Butaga"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Elbio"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.5
+					speed       = 0.7
+					marking     = 1
+					drivingFail = 3
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number5
+					name  = "Ruben"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.6
+					speed       = 0.8
+					marking     = 1
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number6
+					name  = "Butaca"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.8
+					speed       = 0.75
+					marking     = 0.4
+					drivingFail = 2
+					block       = 0.5
+					power	    = 0.6
+					inaccuracy  = 0.5
+				/>
+				
+				<Number7
+					name  = "Gonchi"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "black"
+					skill       = 0.6
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 1.2
+					block       = 1
+					power	    = 0.9
+					inaccuracy  = 4
+				/>
+				
+				<Number8
+					name  = "Pardo"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1.2
+					marking     = 1
+					drivingFail = 0.9
+					block       = 1
+					power	    = 1
+					inaccuracy  = 1.5
+				/>
+				
+				<Number9
+					name  = "El Maraca"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.7
+					marking     = 0.3
+					drivingFail = 1.5
+					block       = 0.6
+					power	    = 0.9
+					inaccuracy  = 4
+				/>
+				
+				<Number10
+					name  = "Fernando"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 0.85
+					speed       = 0.85
+					marking     = 0.7
+					drivingFail = 1.6
+					block       = 0.8
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number11
+					name  = "Mauri"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.9
+					speed       = 0.9
+					marking     = 0.6
+					drivingFail = 1.1
+					block       = 0.7
+					power	    = 0.7
+					inaccuracy  = 1.5
+				/>
+			
+			
+			</players>
+			
+		
+		</M_batoviFC>
+
+		<I_templateFC 
+			category = 2
+			name = "Template FC" 
+			shortName = "TMP" 
+			captain = 10
+			formation = "442"
+			tshirt = "white"
+			short = "gray"
+			socks = "white"
+			goalKeeperTshirt = "blue"
+			goalKeeperShort = "blue"
+			goalKeeperSocks = "blue"
+			goalKeeperGloves = "black"
+			info = "Ni muy buenos ni muy malos, este equipo se las rebusc\o para entrar al torneo."
+			advantages = "No son muy malos..."
+			disadvantages = "No son muy buenos..."
+			offense = 2
+			middle = 3
+			defense = 2
+			goalKeeper = 3
+		>
+			<players>
+				<Number1
+					name  = "Gabriel"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1
+					speed       = 1
+					marking     = 1
+					drivingFail = 1
+					block       = 1
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Leo"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "Ra\ul"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Carlos"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number5
+					name  = "Camilo"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number6
+					name  = "Leandro"
+					hair  = "red"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number7
+					name  = "Ricardo"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number8
+					name  = "C\esar"
+					hair  = "blond"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number9
+					name  = "Rafa"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+				
+				<Number10
+					name  = "Cristian"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number11
+					name  = "Lucio"
+					hair  = "blond"
+					skin  = "black"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+			
+			
+			</players>
+			
+		
+		</I_templateFC>
+		
+		<B_superKaposFC 
+			category = 4
+			name = "Super Kapos FC" 
+			shortName = "SPK" 
+			captain = 10
+			formation = "433"
+			tshirt = "fire"
+			short = "white"
+			socks = "white"
+			goalKeeperTshirt = "aqua"
+			goalKeeperShort = "aqua"
+			goalKeeperSocks = "aqua"
+			goalKeeperGloves = "white"
+			info = "\!Estos tipos la tienen clar\isima!"
+			advantages = "Los jugadores 9 y 10 son letales."
+			disadvantages = "Son todos estrellas y no tienen mucha t\actica."
+			offense = 5
+			middle = 5
+			defense = 4
+			goalKeeper = 4
+		>
+			<players>
+			
+				<Number1
+					name  = "Oscar"
+					hair  = "brown"
+					skin  = "brown"
+					eyes  = "blue"
+					skill       = 1
+					speed       = 1.2
+					marking     = 2
+					drivingFail = 1
+					block       = 1
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Daniel"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.2
+					speed       = 1.1
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "Joel"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.2
+					speed       = 1.1
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Adam"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "Eddie"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "green"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Manuel"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.5
+					speed       = 1.1
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "Steven"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.8
+				/>
+				
+				<Number8
+					name  = "Jorge"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.5
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 0.6
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "El Ardilla"
+					hair  = "blue"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 3
+					speed       = 1.45
+					marking     = 4
+					drivingFail = 0.4
+					block       = 2
+					power	    = 1
+					inaccuracy  = 0.7
+				/>
+				
+				<Number10
+					name  = "Diego"
+					hair  = "gold"
+					skin  = "brown"
+					eyes  = "blue"
+					skill       = 2.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.4
+					block       = 1
+					power	    = 1.1
+					inaccuracy  = 1
+				/>
+				
+				<Number11
+					name  = "Dayton"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.5
+					speed       = 1.3
+					marking     = 3
+					drivingFail = 1
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</B_superKaposFC>
+		
+		<E_mutantesFC 
+			category = 3
+			name = "Mutantes FC" 
+			shortName = "MTS" 
+			captain = 11
+			formation = "352"
+			tshirt = "green"
+			short = "turquoise"
+			socks = "orange"
+			goalKeeperTshirt = "red"
+			goalKeeperShort = "red"
+			goalKeeperSocks = "red"
+			goalKeeperGloves = "green"
+			info = "Semifinalistas del \ultimo torneo, tienen mucho potencial pero no siempre lo aprovechan."
+			advantages = "Tienen una gran defensa."
+			disadvantages = "Son algo descuidados en el ataque."
+			offense = 3
+			middle = 4
+			defense = 4
+			goalKeeper = 3
+		>
+			<players>
+				<Number1
+					name  = "El Kechu"
+					hair  = "orange"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1
+					speed       = 1
+					marking     = 1
+					drivingFail = 1
+					block       = 1
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Alberto"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number3
+					name  = "Marcos"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number4
+					name  = "El Poncho"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1.2
+					speed       = 1.35
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "Mat\ias"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number6
+					name  = "Ramiro"
+					hair  = "violet"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.25
+					marking     = 1.5
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "Ricardo"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number8
+					name  = "El Carlitu"
+					hair  = "blond"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.3
+					marking     = 1.5
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "Jonathan"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+				
+				<Number10
+					name  = "Poquem\o"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "El Cabez\on"
+					hair  = "aqua"
+					skin  = "palid"
+					eyes  = "aqua"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+			
+			
+			</players>
+			
+		
+		</E_mutantesFC>
+		
+		<M_ciberneticosFC
+			category = 1
+			name = "Cibern\eticos FC" 
+			shortName = "CBN" 
+			captain = 10
+			formation = "442"
+			tshirt = "purple"
+			short = "violet"
+			socks = "purple"
+			goalKeeperTshirt = "turquoise"
+			goalKeeperShort = "turquoise"
+			goalKeeperSocks = "turquoise"
+			goalKeeperGloves = "yellow"
+			info = "Se dice que hackearon la computadora del club para quedar en el torneo."
+			advantages = "Son muy buenos en videojuegos de f\utbol."
+			disadvantages = "Son muy malos jugando." 
+			offense = 2
+			middle = 2
+			defense = 1
+			goalKeeper = 1
+		>
+			<players>
+				<Number1
+					name  = "Luciano"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.7
+					marking     = 0.5
+					drivingFail = 2
+					block       = 0.7
+					power	    = 0.8
+					inaccuracy  = 2
+				/>
+				
+				<Number2
+					name  = "Juancito"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number3
+					name  = "El Gomez"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number4
+					name  = "Intern\e"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "aqua"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number5
+					name  = "Alberto"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number6
+					name  = "Ricardito"
+					hair  = "green"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 0.8
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number7
+					name  = "El rat\on"
+					hair  = "gray"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 1
+					inaccuracy  = 3
+				/>
+				
+				<Number8
+					name  = "Diego"
+					hair  = "blond"
+					skin  = "palid"
+					eyes  = "green"
+					skill       = 0.8
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 0.8
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number9
+					name  = "Jos\e"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "black"
+					skill       = 0.9
+					speed       = 0.9
+					marking     = 0.8
+					drivingFail = 1.5
+					block       = 0.8
+					power	    = 0.8
+					inaccuracy  = 1.5
+				/>
+				
+				<Number10
+					name  = "El Winin"
+					hair  = "orange"
+					skin  = "white"
+					eyes  = "fire"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+				
+				<Number11
+					name  = "Fabricio"
+					hair  = "blond"
+					skin  = "palid"
+					eyes  = "blue"
+					skill       = 0.9
+					speed       = 0.9
+					marking     = 0.8
+					drivingFail = 1.5
+					block       = 0.8
+					power	    = 0.8
+					inaccuracy  = 1.5
+				/>
+			
+			
+			</players>
+			
+		
+		</M_ciberneticosFC>
+		
+		<J_vampirosFC
+			category = 2
+			name = "Vampiro Ninja FC" 
+			shortName = "VAN" 
+			captain = 10
+			formation = "433"
+			tshirt = "black"
+			short = "purple"
+			socks = "black"
+			goalKeeperTshirt = "black"
+			goalKeeperShort = "black"
+			goalKeeperSocks = "black"
+			goalKeeperGloves = "black"
+			info = "Este equipo se form\o secretamente entrenando en la oscuridad..."
+			advantages = "Corren muy r\apido."
+			disadvantages = "No tienen mucha t\ecnica."
+			offense = 4
+			middle = 2
+			defense = 2
+			goalKeeper = 4
+		>
+			<players>
+				<Number1
+					name  = "Kato"
+					hair  = "orange"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 2
+					speed       = 1.4
+					marking     = 1
+					drivingFail = 1
+					block       = 1.1
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Varg"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 0.7
+					speed       = 1.4
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 1
+					inaccuracy  = 4
+				/>
+				
+				<Number3
+					name  = "Nepo"
+					hair  = "brown"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 0.7
+					speed       = 1.4
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 1
+					inaccuracy  = 4
+				/>
+				
+				<Number4
+					name  = "Jhor Hitto"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 0.7
+					speed       = 1.4
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 1
+					inaccuracy  = 4
+				/>
+				
+				<Number5
+					name  = "Igor"
+					hair  = "brown"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 0.7
+					speed       = 1.4
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 1
+					inaccuracy  = 4
+				/>
+				
+				<Number6
+					name  = "Fla Ko"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 1
+					speed       = 1.4
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 1
+					inaccuracy  = 4
+				/>
+				
+				<Number7
+					name  = "Espantador"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 1
+					speed       = 1.6
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number8
+					name  = "El Mascota"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 1
+					speed       = 1.4
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 1
+					inaccuracy  = 4
+				/>
+				
+				<Number9
+					name  = "El Dracu"
+					hair  = "white"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 2
+					speed       = 1.5
+					marking     = 2
+					drivingFail = 1
+					block       = 1
+					power	    = 1.2
+					inaccuracy  = 3
+				/>
+				
+				<Number10
+					name  = "Bela Lugano"
+					hair  = "orange"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 1
+					speed       = 1.4
+					marking     = 1.5
+					drivingFail = 1.2
+					block       = 1
+					power	    = 1.1
+					inaccuracy  = 3.5
+				/>
+				
+				<Number11
+					name  = "El Rojito"
+					hair  = "fire"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 0.7
+					speed       = 1.55
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+			
+			
+			</players>
+			
+		
+		</J_vampirosFC>
+		
+		<N_singletonFC 
+			category = 1
+			name = "Singleton FC" 
+			shortName = "SGT" 
+			captain = 10
+			formation = "352"
+			tshirt = "pink"
+			short = "yellow"
+			socks = "pink"
+			goalKeeperTshirt = "white"
+			goalKeeperShort = "white"
+			goalKeeperSocks = "white"
+			goalKeeperGloves = "white"
+			info = "El \unico jugador que entrena todos los d\ias es el arquero."
+			advantages = "El arquero realmente juega muy bien."
+			disadvantages = "Todos los dem\as juegan muy mal."
+			offense = 1
+			middle = 1
+			defense = 1
+			goalKeeper = 5
+		>
+			<players>
+				<Number1
+					name  = "Pepito"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 2
+					speed       = 1.7
+					marking     = 5
+					drivingFail = 1
+					block       = 3
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Francisco"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number3
+					name  = "Michael"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number4
+					name  = "Omar"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number5
+					name  = "Pablo"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 1
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Luciano"
+					hair  = "white"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 1
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number7
+					name  = "Urbano"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 1
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number8
+					name  = "Mariano"
+					hair  = "purple"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 1
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number9
+					name  = "Franco"
+					hair  = "brown"
+					skin  = "black"
+					eyes  = "brown"
+					skill       = 0.9
+					speed       = 0.9
+					marking     = 0.8
+					drivingFail = 1.5
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 1.5
+				/>
+				
+				<Number10
+					name  = "El Patr\on"
+					hair  = "pink"
+					skin  = "red"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.7
+					drivingFail = 2
+					block       = 1
+					power	    = 0.7
+					inaccuracy  = 2
+				/>
+				
+				<Number11
+					name  = "Mario"
+					hair  = "blond"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 0.9
+					speed       = 0.9
+					marking     = 0.8
+					drivingFail = 1.5
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 1.5
+				/>
+			
+			
+			</players>
+			
+		
+		</N_singletonFC>
+		
+		<G_cubitosFC 
+			category = 3
+			name = "Cubitos FC" 
+			shortName = "CUB" 
+			captain = 9
+			formation = "433"
+			tshirt = "blue"
+			short = "aqua"
+			socks = "blue"
+			goalKeeperTshirt = "black"
+			goalKeeperShort = "blue"
+			goalKeeperSocks = "black"
+			goalKeeperGloves = "blue"
+			info = "Un gran equipo, les gusta mucho entrenar en invierno."
+			advantages = "Tienen buen juego en equipo."
+			disadvantages = "Son un poco descuidados en el medio campo."
+			offense = 4
+			middle = 3
+			defense = 3
+			goalKeeper = 4
+		>
+			<players>
+				<Number1
+					name  = "Glaciar"
+					hair  = "skyBlue"
+					skin  = "palid"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "El Hojita"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "Friolento"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Albertito"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "El Cabecita"
+					hair  = "gray"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Raulito"
+					hair  = "blond"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number7
+					name  = "El Mati"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number8
+					name  = "Franquito"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number9
+					name  = "Bajo-Cero"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+				
+				<Number10
+					name  = "El Freezer"
+					hair  = "blue"
+					skin  = "palid"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "El Campera"
+					hair  = "fire"
+					skin  = "red"
+					eyes  = "aqua"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</G_cubitosFC>
+		
+		<O_losMejoresFC 
+			category = 1
+			name = "Super Salados FC" 
+			shortName = "SLD" 
+			captain = 10
+			formation = "442"
+			tshirt = "yellow"
+			short = "gold"
+			socks = "orange"
+			goalKeeperTshirt = "gray"
+			goalKeeperShort = "yellow"
+			goalKeeperSocks = "yellow"
+			goalKeeperGloves = "blue"
+			info = "Pagaron el ingreso al torneo. Dicen ser unos salados y por eso nunca entrenan."
+			advantages = "Pagaron varios cursos de f\utbol."
+			disadvantages = "Nunca juegan al f\utbol."
+			offense = 1
+			middle = 1
+			defense = 1
+			goalKeeper = 1
+		>
+			<players>
+				<Number1
+					name  = "Tel\efono"
+					hair  = "blue"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 0.7
+					speed       = 0.7
+					marking     = 0.5
+					drivingFail = 2
+					block       = 0.7
+					power	    = 0.9
+					inaccuracy  = 2
+				/>
+				
+				<Number2
+					name  = "Segund\on"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number3
+					name  = "Lacerda"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number4
+					name  = "Florencio"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number5
+					name  = "Cornelio"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number6
+					name  = "El Freno"
+					hair  = "white"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number7
+					name  = "Facundo"
+					hair  = "white"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number8
+					name  = "Romulote"
+					hair  = "blond"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number9
+					name  = "Celson"
+					hair  = "brown"
+					skin  = "black"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number10
+					name  = "El Garr\on"
+					hair  = "gray"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number11
+					name  = "Planch\on"
+					hair  = "gray"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+			
+			
+			</players>
+			
+		
+		</O_losMejoresFC>
+
+		<H_chispitaFC 
+			category = 3
+			name = "Dragones FC" 
+			shortName = "DRG" 
+			captain = 9
+			formation = "433"
+			tshirt = "red"
+			short = "fire"
+			socks = "red"
+			goalKeeperTshirt = "purple"
+			goalKeeperShort = "red"
+			goalKeeperSocks = "black"
+			goalKeeperGloves = "purple"
+			info = "Un equipo muy poderoso, suelen entrenar mucho en la playa pateando contra las olas."
+			advantages = "Son muy buenos disparando al arco."
+			disadvantages = "Se centran demasiado en atacar y descuidan la defensa."
+			offense = 5
+			middle = 3
+			defense = 3
+			goalKeeper = 3
+		>
+			<players>
+				<Number1
+					name  = "Luismi"
+					hair  = "brown"
+					skin  = "brown"
+					eyes  = "blue"
+					skill       = 1
+					speed       = 1
+					marking     = 1
+					drivingFail = 1
+					block       = 1
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "El Gonza"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number3
+					name  = "Javi"
+					hair  = "brown"
+					skin  = "black"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number4
+					name  = "Delf\in"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number5
+					name  = "El Tibur\on"
+					hair  = "gray"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number6
+					name  = "Jaimito"
+					hair  = "blond"
+					skin  = "black"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number7
+					name  = "Kishpe"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+				
+				<Number8
+					name  = "Escorpi\on"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number9
+					name  = "La Bestia"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "fire"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.4
+					inaccuracy  = 0.5
+				/>
+				
+				<Number10
+					name  = "Bermuda"
+					hair  = "purple"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "El Foca"
+					hair  = "fire"
+					skin  = "black"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</H_chispitaFC>
+		
+		<A_celestesFC 
+			category = 4
+			name = "Azul Clarito FC" 
+			shortName = "ACL" 
+			captain = 4
+			formation = "433"
+			tshirt = "skyBlue"
+			short = "black"
+			socks = "black"
+			goalKeeperTshirt = "white"
+			goalKeeperShort = "white"
+			goalKeeperSocks = "white"
+			goalKeeperGloves = "white"
+			info = "\!Grandes estrellas de nuestro pa\is!"
+			advantages = "\!Juegan con todo y dejan el alma en la cancha!"
+			disadvantages = "Se descuidan a veces para vivir la emoci\on."
+			offense = 5
+			middle = 5
+			defense = 5
+			goalKeeper = 5
+		>
+			<players>
+			
+				<Number1
+					name  = "Leramus"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 4
+					speed       = 1.5
+					marking     = 3
+					drivingFail = 1
+					block       = 3
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Jorge"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 4
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number3
+					name  = "Resseca"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 4
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number4
+					name  = "Ganolu"
+					hair  = "orange"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "Dingo"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Sebas"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "Bakani"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number8
+					name  = "P\erez"
+					hair  = "gray"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 8
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "Diego Lanfor"
+					hair  = "blond"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 5
+					drivingFail = 0.3
+					block       = 3
+					power	    = 1.4
+					inaccuracy  = 0.1
+				/>
+				
+				<Number10
+					name  = "Loco Picada"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "Luis"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 5
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.5
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</A_celestesFC>
+		
+		<C_blackGoldFC 
+			category = 4
+			name = "Yaman FC" 
+			shortName = "YMN" 
+			captain = 7
+			formation = "433"
+			tshirt = "yellow"
+			short = "black"
+			socks = "black"
+			goalKeeperTshirt = "black"
+			goalKeeperShort = "black"
+			goalKeeperSocks = "black"
+			goalKeeperGloves = "white"
+			info = "Gran equipo, rival eterno de Mochileros FC."
+			advantages = "Tienen un gran ataque."
+			disadvantages = "A veces se equivocan, como todo el mundo."
+			offense = 5
+			middle = 4
+			defense = 4
+			goalKeeper = 4
+		>
+			<players>
+			
+				<Number1
+					name  = "Guille"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Miguel"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "Alberto"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Jos\e"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "Juan"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Nicol\as"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "Luis"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+				
+				<Number8
+					name  = "Julio"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "Santiago"
+					hair  = "blond"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+				
+				<Number10
+					name  = "Dar\io"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "Fernando"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</C_blackGoldFC>
+		
+		<D_mochilaFC 
+			category = 4
+			name = "Mochileros FC" 
+			shortName = "MCL" 
+			captain = 7
+			formation = "433"
+			tshirt = "white"
+			short = "blue"
+			socks = "blue"
+			goalKeeperTshirt = "blue"
+			goalKeeperShort = "blue"
+			goalKeeperSocks = "blue"
+			goalKeeperGloves = "white"
+			info = "Gran equipo, rival eterno de Yaman FC."
+			advantages = "Tienen un gran juego de equipo."
+			disadvantages = "A veces se equivocan, como todo el mundo."
+			offense = 4
+			middle = 5
+			defense = 4
+			goalKeeper = 4
+		>
+			<players>
+			
+				<Number1
+					name  = "Antonio"
+					hair  = "blond"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Jos\e"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "Manuel"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Francisco"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "David"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Federico"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "Mart\in"
+					hair  = "orange"
+					skin  = "red"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+				
+				<Number8
+					name  = "Marcos"
+					hair  = "black"
+					skin  = "black"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "Franco"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+				
+				<Number10
+					name  = "Javier"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "Paolo"
+					hair  = "blond"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.4
+					marking     = 3
+					drivingFail = 0.5
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</D_mochilaFC>
+		
+		<F_losPeoresFC 
+			category = 3
+			name = "Los Peores FC" 
+			shortName = "LPS" 
+			captain = 9
+			formation = "433"
+			tshirt = "aqua"
+			short = "white"
+			socks = "white"
+			goalKeeperTshirt = "turquoise"
+			goalKeeperShort = "aqua"
+			goalKeeperSocks = "black"
+			goalKeeperGloves = "black"
+			info = "Que el nombre no te confunda, estos tipos no juegan nada mal."
+			advantages = "Son muy buenos en el medio campo."
+			disadvantages = "Su defensa suele ser imprecisa."
+			offense = 3
+			middle = 4
+			defense = 3
+			goalKeeper = 4
+		>
+			<players>
+				<Number1
+					name  = "Inocencio"
+					hair  = "blue"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Alberto"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "Marcos"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 0.7
+					speed       = 0.8
+					marking     = 0.8
+					drivingFail = 2
+					block       = 1
+					power	    = 0.8
+					inaccuracy  = 4
+				/>
+				
+				<Number4
+					name  = "El P\ildora"
+					hair  = "green"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number5
+					name  = "Nando"
+					hair  = "brown"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number6
+					name  = "Lorenzo"
+					hair  = "blond"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "Fabricio"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+				
+				<Number8
+					name  = "Ramiro"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "Sacacorchos"
+					hair  = "brown"
+					skin  = "white"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+				
+				<Number10
+					name  = "Macaco"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "El Charco"
+					hair  = "white"
+					skin  = "palid"
+					eyes  = "aqua"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+			
+			
+			</players>
+			
+		
+		</F_losPeoresFC>
+		
+		<K_felinosFC 
+			category = 2
+			name = "Super Felinos FC" 
+			shortName = "SFL" 
+			captain = 10
+			formation = "352"
+			tshirt = "violet"
+			short = "white"
+			socks = "violet"
+			goalKeeperTshirt = "gray"
+			goalKeeperShort = "gray"
+			goalKeeperSocks = "gray"
+			goalKeeperGloves = "red"
+			info = "No les importa mucho ganar, este equipo disfruta mucho de jugar por jugar."
+			advantages = "Marcan muy bien y tiene buen arquero."
+			disadvantages = "No disparan con mucha fuerza."
+			offense = 2
+			middle = 2
+			defense = 3
+			goalKeeper = 4
+		>
+			<players>
+				<Number1
+					name  = "Agust\in"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 1.5
+					power	    = 1.2
+					inaccuracy  = 1
+				/>
+				
+				<Number2
+					name  = "Danilo"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "gray"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number3
+					name  = "El Duende"
+					hair  = "green"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number4
+					name  = "Dadi"
+					hair  = "orange"
+					skin  = "white"
+					eyes  = "black"
+					skill       = 1
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.5
+					block       = 1.5
+					power	    = 0.9
+					inaccuracy  = 3
+				/>
+				
+				<Number5
+					name  = "Axel"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "fire"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number6
+					name  = "Crisp\in"
+					hair  = "purple"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number7
+					name  = "Coco"
+					hair  = "black"
+					skin  = "white"
+					eyes  = "gray"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number8
+					name  = "Ambrosio"
+					hair  = "brown"
+					skin  = "brown"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number9
+					name  = "F\elix"
+					hair  = "black"
+					skin  = "palid"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 1
+					block       = 1.2
+					power	    = 0.8
+					inaccuracy  = 0.5
+				/>
+				
+				<Number10
+					name  = "Tom"
+					hair  = "violet"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1
+					marking     = 1.5
+					drivingFail = 1.2
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 1
+				/>
+				
+				<Number11
+					name  = "Regat\on"
+					hair  = "blond"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 1
+					block       = 1.2
+					power	    = 0.8
+					inaccuracy  = 0.5
+				/>
+			
+			
+			</players>
+			
+		
+		</K_felinosFC>
+		
+		<L_pastillaFC 
+			category = 2
+			name = "Pastilla FC" 
+			shortName = "PST" 
+			captain = 10
+			formation = "442"
+			tshirt = "blue"
+			short = "red"
+			socks = "green"
+			goalKeeperTshirt = "red"
+			goalKeeperShort = "green"
+			goalKeeperSocks = "pink"
+			goalKeeperGloves = "pink"
+			info = "Un equipo muy disciplinado... todos juegan muy bien, excepto uno..."
+			advantages = "Los jugadores est\an muy bien entrenados."
+			disadvantages = "El arquero es el hijo del due\mo, entr\o a dedo."
+			offense = 4
+			middle = 4
+			defense = 4
+			goalKeeper = 1
+		>
+			<players>
+				<Number1
+					name  = "Pintado"
+					hair  = "blond"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 0.7
+					speed       = 0.7
+					marking     = 0.3
+					drivingFail = 2
+					block       = 0.6
+					power	    = 0.9
+					inaccuracy  = 2
+				/>
+				
+				<Number2
+					name  = "Garc\ia"
+					hair  = "black"
+					skin  = "red"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number3
+					name  = "Rodr\iguez"
+					hair  = "brown"
+					skin  = "red"
+					eyes  = "green"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number4
+					name  = "Ruiz"
+					hair  = "black"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number5
+					name  = "Junior"
+					hair  = "orange"
+					skin  = "red"
+					eyes  = "blue"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 3
+					drivingFail = 1
+					block       = 2
+					power	    = 1
+					inaccuracy  = 2
+				/>
+				
+				<Number6
+					name  = "Juli\an"
+					hair  = "gray"
+					skin  = "white"
+					eyes  = "blue"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1
+					inaccuracy  = 0.7
+				/>
+				
+				<Number7
+					name  = "El Marciano"
+					hair  = "green"
+					skin  = "palid"
+					eyes  = "fire"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1
+					inaccuracy  = 0.7
+				/>
+				
+				<Number8
+					name  = "Fiambre"
+					hair  = "brown"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1
+					inaccuracy  = 0.7
+				/>
+				
+				<Number9
+					name  = "Mortadela"
+					hair  = "red"
+					skin  = "red"
+					eyes  = "black"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+				
+				<Number10
+					name  = "Mondiola"
+					hair  = "brown"
+					skin  = "brown"
+					eyes  = "black"
+					skill       = 1.5
+					speed       = 1.2
+					marking     = 1.5
+					drivingFail = 0.8
+					block       = 1.5
+					power	    = 1
+					inaccuracy  = 0.7
+				/>
+				
+				<Number11
+					name  = "Salame"
+					hair  = "purple"
+					skin  = "palid"
+					eyes  = "brown"
+					skill       = 1.2
+					speed       = 1.2
+					marking     = 1.2
+					drivingFail = 1
+					block       = 1.2
+					power	    = 1
+					inaccuracy  = 0.8
+				/>
+			
+			
+			</players>
+			
+		
+		</L_pastillaFC>
+		
+		
+	</teams>
+</data>

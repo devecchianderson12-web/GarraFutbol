@@ -1,0 +1,141 @@
+<data>
+
+	<menuDefinition>
+	
+		<mainMenu cancel = "Salir del juego">
+			<option0 textKey = "Copa Calcar"		link   = calcarCup			info = "\!Derrot\a a todos y gan\a la Copa Calcar!"/>
+			<option1 textKey = "Amistoso"			link   = exhibition			info = "\!Jug\a solo o contra un amigo!"/>
+			<option2 textKey = "Opciones"			link   = options			info = "Son opciones generales del juego."/>
+			<option3 textKey = "Aprender a jugar"	link   = help				info = "Ayuda para los nuevos... \ny no tan nuevos."/>
+			<option4 textKey = "Ver los cr\editos"	action = "gotoCredits"		info = "\!Ac\a pod\es ver quienes crearon este juego!"/>
+			<option5 textKey = "Salir del juego"	link   = exitConfirmation	info = "Eleg\i esto cuando est\es aburrido de tanto jugar. =("/>
+		</mainMenu>
+		
+			<calcarCup cancel = "Volver">
+				<option0 textKey = "Continuar"		action = "CalcarCup:continue"		info = "\!Continu\a desde donde te hab\ias quedado la \ultima vez!"	condFlag = "ContinueCalcarCup"/>
+				<option1 textKey = "Nuevo juego"	action = "CalcarCup:startNew:new:confirmNewCup"	info = "\!Arranc\a la copa desde cero eligiendo tu equipo favorito!"/>
+				<option2 textKey = "Ver Ganadores"	link   = ganadoresCopaCalcar		info = "\!Mir\a los equipos con los que ya ganaste la Copa Calcar!" condFlag = "cupHasBeenWonBefore" />
+				<option3 textKey = "Volver"			link   = mainMenu					info = "Vuelve al men\u principal."/>
+			</calcarCup>			
+				
+				<confirmNewCup>
+					<option0 textKey = "\!No quiero empezar de nuevo!"	action = "CalcarCup:startNew:abort"		info = "" />
+					<option1 textKey = "Empezar una nueva Copa"	action = "CalcarCup:startNew:confirm"	info = "" />			
+				</confirmNewCup>
+				
+				<ganadoresCopaCalcar cancel = "Volver">
+					<option0 textKey = "Equipos muy buenos"		link = ganadoresMuyBuenos		info = "Ac\a est\an los equipos muy buenos con los que ganaste la copa." condFlag="winCategory:4" />
+					<option1 textKey = "Equipos buenos"			link = ganadoresBuenos			info = "Ac\a est\an los equipos buenos con los que ganaste la copa." condFlag="winCategory:3" />
+					<option2 textKey = "Equipos medios"		link = ganadoresMasomenos		info = "Ac\a est\an los equipos medios con los que ganaste la copa." condFlag="winCategory:2" />
+					<option3 textKey = "Equipos malos"			link = ganadoresMalos			info = "Ac\a est\an los equipos malos con los que ganaste la copa." condFlag="winCategory:1" />
+					<option4 textKey = "Volver"				link   = calcarCup					info = "Vuelve al men\u Copa Calcar."/>
+				</ganadoresCopaCalcar>
+					
+					
+					<ganadoresMuyBuenos cancel = "Volver">
+						<option0 textKey = "Azul Clarito FC"	action = "winner:A_celestesFC"		info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:A_celestesFC" />
+						<option1 textKey = "Super Kapos FC"		action = "winner:B_superKaposFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:B_superKaposFC" />
+						<option2 textKey = "Yaman FC"			action = "winner:C_blackGoldFC"		info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:C_blackGoldFC" />
+						<option3 textKey = "Mochileros FC"		action = "winner:D_mochilaFC"		info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:D_mochilaFC" />
+						<option9 textKey = "Volver"				link   = ganadoresCopaCalcar		info = "Vuelve al men\u de ganadores."/>
+					</ganadoresMuyBuenos>
+					
+					<ganadoresBuenos cancel = "Volver">
+						<option0 textKey = "Mutantes FC"		action = "winner:E_mutantesFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:E_mutantesFC" />
+						<option1 textKey = "Los Peores FC"		action = "winner:F_losPeoresFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:F_losPeoresFC" />
+						<option2 textKey = "Cubitos FC"			action = "winner:G_cubitosFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:G_cubitosFC" />
+						<option3 textKey = "Dragones FC"		action = "winner:H_chispitaFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:H_chispitaFC" />
+						<option9 textKey = "Volver"				link   = ganadoresCopaCalcar	info = "Vuelve al men\u de ganadores."/>
+					</ganadoresBuenos>
+					
+					<ganadoresMasomenos cancel = "Volver">
+						<option0 textKey = "Template FC"		action = "winner:I_templateFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:I_templateFC" />
+						<option1 textKey = "Vampiro Ninja FC"	action = "winner:J_vampirosFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:J_vampirosFC" />
+						<option2 textKey = "Super Felinos FC"	action = "winner:K_felinosFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:K_felinosFC" />
+						<option3 textKey = "Pastilla FC"		action = "winner:L_pastillaFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:L_pastillaFC" />
+						<option9 textKey = "Volver"				link   = ganadoresCopaCalcar	info = "Vuelve al men\u de ganadores."/>
+					</ganadoresMasomenos>
+					
+					<ganadoresMalos cancel = "Volver">
+						<option0 textKey = "Batovi FC"			action = "winner:M_batoviFC"		info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:M_batoviFC" />
+						<option1 textKey = "Cibern\eticos FC"	action = "winner:M_ciberneticosFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:M_ciberneticosFC" />
+						<option2 textKey = "Super Salados FC"	action = "winner:O_losMejoresFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:O_losMejoresFC" />
+						<option3 textKey = "Singleton FC"		action = "winner:N_singletonFC"	info = "\!Miralos como ganadores!" condFlag="teamWonTheCup:N_singletonFC" />
+						<option9 textKey = "Volver"				link   = ganadoresCopaCalcar		info = "Vuelve al men\u de ganadores."/>
+					</ganadoresMalos>
+		
+			<exhibition cancel = "Volver">
+				<option0 textKey = "Un jugador"			action = "startNewExhibition:1PvsCPU"	info = "\!Vos contra la m\aquina!"/>
+				<option1 textKey = "Dos jugadores"		action = "startNewExhibition:1Pvs2P"	info = "\!Jugate un partido con tu amigo!"/>
+				<option2 textKey = "Mirar un partido"	action = "startNewExhibition:CPUvsCPU"	info = "\!Pon\e a la m\aquina a jugar sola a ver qui\en gana!"/>
+				<option3 textKey = "Volver"				link   = mainMenu						info = "Vuelve al men\u principal."		sublink = option1 />
+			</exhibition>
+			
+			<options cancel = "Volver">
+				<option0 textKey = "Duraci\on de los partidos"	link   = timeSelection		info = "Ac\a eleg\is cuanto demoran los partidos."/>
+				<option1 textKey = "Velocidad de juego"			link   = speedSelection		info = "Ac\a eleg\is que tan r\apido se mueve el partido."/>
+				<option2 textKey = "Pantalla"					link   = screenAdjust		info = "Son las opciones de pantalla."	condFlag = "winOnly" />
+				<option3 textKey = "Apagar o prender sonido"	action = "switch:sound"		info = "Cambia entre modo sin sonido y modo con sonido."/>
+				<option4 textKey = "Volver"						link   = mainMenu			info = "Vuelve al men\u principal."		sublink = option2 />
+			</options>
+			
+				<timeSelection cancel = "Volver">
+					<option0 textKey = "3 minutos"	action = "select:time:3"	info = "Cada tiempo dura 1 minuto y medio."/>
+					<option1 textKey = "6 minutos"	action = "select:time:6"	info = "Cada tiempo dura 3 minutos."/>
+					<option2 textKey = "10 minutos"	action = "select:time:10"	info = "Cada tiempo dura 5 minutos."/>
+					<option3 textKey = "15 minutos"	action = "select:time:15"	info = "Cada tiempo dura 7 minutos y medio."/>
+					<option4 textKey = "Volver"		link = options			info = "Vuelve al men\u anterior."/>
+				</timeSelection>
+				
+				<speedSelection cancel = "Volver">
+					<option0 textKey = "Lento"				action = "select:speed:0"	info = "Es medio lenteja, pero est\a bueno para aprender a jugar."/>
+					<option1 textKey = "Normal"				action = "select:speed:1"	info = "Ni muy lento ni muy r\apido."/>
+					<option2 textKey = "R\apido"			action = "select:speed:2"	info = "Un poco m\as r\apido de lo normal."/>
+					<option3 textKey = "Recontra r\apido"	action = "select:speed:3"	info = "\!Demencialmente r\apido! El partido es una locura."/>
+					<option4 textKey = "Volver"				link = options				info = "Vuelve al men\u anterior."		sublink = option1 />
+				</speedSelection>
+				
+				<screenAdjust cancel = "Volver">
+					<option0 textKey = "Alternar pantalla completa"		action = "switch:fullscreenMode"	info = "Cambia entre pantalla completa y ventana."/>
+					<option1 textKey = "Alternar aspecto corregido"		action = "switch:aspectRatio"		info = "Conservar o no la raz\on de aspecto en pantalla completa."	condFlag = "wideScreen"/>
+					<option1 textKey = "Alternar alisado de p\ixeles"	action = "switch:antialiasing"		info = "Cambia entre p\ixeles duros o alisados."/>
+					<option2 textKey = "Volver"							link = options						info = "Vuelve al men\u anterior."	sublink = option2 />
+				</screenAdjust>
+				
+			<help cancel = "Volver">
+				<option0 textKey = "Teclas jugando solo"			action = "showHelp:controles"	info = "Te muestra que teclas se usan cuando jug\as solo."/>
+				<option1 textKey = "Teclas en modo dos jugadores"	action = "showHelp:controles2p"	info = "Te muestra las teclas que se usan jugando de a dos."/>
+				<option2 textKey = "T\ecnicas"						action = "showHelp:superTiro:pases:cabezazo:apuntar"	info = "Te muestra varias t\ecnicas del juego."/>
+				<option3 textKey = "Volver"							link = mainMenu					info = "Vuelve al men\u anterior."	sublink = option3 />
+			</help>
+			
+			<exitConfirmation cancel = "Seguir jugando">
+				<option0 textKey = "Seguir jugando"					link   = mainMenu		info = "\!Eleg\i esto si te arrepentiste de salir! =)"/>
+				<option1 textKey = "Salir completamente del juego"	action = "quitGame"		info = "Cerramos y despu\es... \!\!a jugar afuera!! =D"/>
+			</exitConfirmation>
+		
+		
+		<endMatchMenu cancel = "Salir">
+			<option0 textKey = "Cambiar equipos"	action = "change_teams"	info = "" condFlag="friendly" />
+			<option1 textKey = "Repetir"			action = "again"	info = "" />
+			<option2 textKey = "Salir"				action = "quit"		info = "" />
+		</endMatchMenu>
+		
+		<endMatchMenuHack>
+			<option0 textKey = "Continue"	action = "continue"		info = "" />
+		</endMatchMenuHack>
+		
+		
+		<versusCupMenu>
+			<option0 textKey = "\!Seguir jugando!"	action = "continue"	info = "" />
+			<option1 textKey = "Salir de la copa"	link = versusCupMenuConfirm		info = "" />			
+		</versusCupMenu>
+		
+		<versusCupMenuConfirm cancel = "No, mejor no" >
+			<option0 textKey = "No, mejor no"				link = versusCupMenu	info = "" />
+			<option1 textKey = "\!Si, quiero salir!"		action = "quit_accept"	info = "" />			
+		</versusCupMenuConfirm>
+		
+	</menuDefinition>
+
+</data>
