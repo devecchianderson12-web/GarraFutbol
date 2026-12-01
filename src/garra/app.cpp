@@ -195,7 +195,11 @@ int selectTeam(const std::string& tip, int start, int exclude) {
             text(fontSmall(), stars(vals[i]), 214, 102 + i * 11, 1, { 255, 220, 80, 255 });
         }
         // Información en el panel de abajo.
-        if (plat::Image* p = image("assets/images/hud/selectBack2.png")) blit(p, SDL_Rect{ 0, 0, 400, 139 }, 0, 166, false, 255, 1);
+        {
+            const SDL_FRect r = R(6, 168, 388, 124);
+            plat::fillRoundRect(r, 8 * g_view.k, { 70, 110, 200, 255 });
+            plat::fillRoundRect({ r.x + g_view.k, r.y + g_view.k, r.w - 2 * g_view.k, r.h - 2 * g_view.k }, 7 * g_view.k, { 0, 18, 52, 235 });
+        }
         float y = 176;
         auto para = [&](const std::string& head, const std::string& body, SDL_Color c) {
             text(fontSmall(), head, 16, y, 1, c);
