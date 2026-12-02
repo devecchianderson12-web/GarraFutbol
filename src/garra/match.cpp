@@ -14,13 +14,25 @@
 #include <functional>
 #include <vector>
 
+// Registro de jugadas (tiros, atajadas, goles) solo en la versión de PC para pruebas.
+#ifdef HOST
+#define GLOG(...) plat::log(__VA_ARGS__)
+#else
+#define GLOG(...) ((void)0)
+#endif
+
 namespace garra {
 
 namespace {
 
 constexpr float FX = 1440, FZ = 720;           // medio largo y medio ancho de la cancha
-constexpr float GOAL_Z = 118, GOAL_H = 78, GOAL_D = 95;
-constexpr float G = 800;                        // gravedad de la pelota
+// Valores del original (garrafut.exe): travesaño a 78.08, puntería hasta 93.7 del centro del arco.
+constexpr float GOAL_Z = 112, GOAL_H = 78.08f, GOAL_D = 95, AIM_Z = 93.696f;
+constexpr float G = 480;                        // gravedad de la pelota (SoccerBall: -480)
+constexpr float PG = 800;                       // gravedad de los saltos de los jugadores
+constexpr float BOUNCE = 0.65f, BOUNCE_MIN = 20; // rebote: vertical y horizontal x0.65; deja de picar bajo 20
+constexpr float ROLL_FRICTION = 100, AIR_DRAG = 0.35f;
+constexpr float SHOT_H = 63.08f, SHOT_APEX = 156.16f;   // altura de llegada de los tiros y techo de la parábola
 const float SPEEDS[4] = { 0.75f, 1.0f, 1.3f, 1.7f };
 
 float frand() { return (float)rand() / (float)RAND_MAX; }
@@ -46,6 +58,7 @@ struct Player {
     float tx = 0, tz = 0;             // destino de la IA
     int anim = 20, af = 0; float at = 0;
     float decide = 0;                 // próxima decisión de la IA con la pelota
+    bool bestJump = false, tackleAfter = false;   // golero: "salto mejor" y barrida al caer
     float speed() const { return 118 + 42 * def->speed; }
     bool gk() const { return idx == 0; }
     bool busy() const { return st == ST_FALL || st == ST_SLIDE || st == ST_KICK || st == ST_HEADER || st == ST_GKDIVE; }
@@ -120,7 +133,8 @@ private:
     void updateBall(float dt);
     void checkPossession(float dt);
     void kickBall(Player& p, float tx, float tz, float speed, float vy, int passTo = -1);
-    void shoot(Player& p, float charge, float aimZ, bool chip);
+    void shoot(Player& p, float charge, float aim, bool chip);
+    void gkJump(Player& p, float vy, float h, float predict);
     bool pass(Player& p, bool high, float dirx, float dirz);
     int bestPassTarget(Player& p, float dirx, float dirz, bool high);
     void header(Player& p);
@@ -280,22 +294,31 @@ void Match::kickBall(Player& p, float tx, float tz, float speed, float vy, int p
     playSfx(speed > 1000 ? "player/powerKick" : "player/kick");
 }
 
-// Tiro al arco: la fuerza depende de cuánto se mantuvo el botón (como en las reglas del original).
-void Match::shoot(Player& p, float charge, float aimZ, bool chip) {
-    float speed, lift;
-    if (chip) { speed = 396; lift = 0.75f; }
-    else if (charge < 0.1f) { speed = 660; lift = 0.1f; }
-    else if (charge < 0.3f) { speed = 660; lift = 0.5f; }
-    else if (charge < 0.6f) { speed = 990; lift = 0.8f; }
-    else { speed = 1155; lift = 1.0f; }
+// Tiro al arco (KickToGoal del original): la fuerza depende de cuánto se mantuvo el botón. La pelota se
+// patea para llegar al arco a una altura 63.08 x nivel (+- dispersión), con la parábola limitada a 156.
+void Match::shoot(Player& p, float charge, float aim, bool chip) {
+    float speed, lvl, spread;
+    if (chip) { speed = 396; lvl = 0.75f; spread = 0.5f; }
+    else if (charge < 0.1f) { speed = 660; lvl = 0.1f; spread = 0; }
+    else if (charge < 0.3f) { speed = 660; lvl = 0.5f; spread = 16; }
+    else if (charge < 0.6f) { speed = 990; lvl = 0.8f; spread = 16; }
+    else { speed = 1155; lvl = 1.0f; spread = 64; }
     speed *= 0.85f + 0.15f * p.def->power;
-    const float gx = rivalGoalX(p.team) + tm[p.team].side * 30;
-    const float dist = len(gx - ball.x, aimZ - ball.z);
-    float err = p.def->inaccuracy * (chip ? 4.0f : 9.0f) * (1 + charge) * (0.5f + dist / 900.0f);
-    float tz = aimZ + frand(-err, err);
-    float vy = chip ? 330 : lift * 210 * (0.7f + 0.3f * clampf(dist / 600, 0, 1.5f));
-    kickBall(p, gx, tz, speed, vy);
+    const float gx = rivalGoalX(p.team);
+    const float tz = clampf(aim, -1, 1) * AIM_Z;
+    float dx = gx - ball.x, dz = tz - ball.z;
+    // Desvío de la dirección según la imprecisión del jugador.
+    const float ang = frand(-1, 1) * p.def->inaccuracy * (chip ? 0.6f : 1.2f) * 3.14159f / 180;
+    const float c = std::cos(ang), sn = std::sin(ang);
+    const float rx = dx * c - dz * sn, rz = dx * sn + dz * c;
+    dx = rx; dz = rz;
+    const float dist = std::max(1.0f, len(dx, dz)), t = dist / speed;
+    const float h = SHOT_H * lvl + frand(-spread, spread) * std::max(0.5f, p.def->inaccuracy * 0.5f);
+    float vy = (h - ball.y + 0.5f * G * t * t) / t;
+    if (ball.y + vy * vy / (2 * G) > SHOT_APEX) vy = std::sqrt(2 * G * std::max(0.0f, SHOT_APEX - ball.y));
+    kickBall(p, ball.x + dx, ball.z + dz, speed, std::max(0.0f, vy));
     if (!chip && charge >= 0.6f) ball.spin = 1;
+    GLOG("TIRO equipo %d nivel %.2f vel %.0f vy %.0f dist %.0f", p.team, lvl, speed, vy, dist);
 }
 
 int Match::bestPassTarget(Player& p, float dirx, float dirz, bool high) {
@@ -368,14 +391,19 @@ void Match::header(Player& p) {
         ball.vx = dx / d * 1000; ball.vz = dz / d * 1000; ball.vy = -60;
         playSfx("player/powerKick");
     } else {
-        ball.vx = p.fx * 420; ball.vz = p.fz * 420; ball.vy = 120;
+        // Cabezazo hacia donde mira (dirección normalizada) y un poco hacia el arco rival.
+        float hx = p.fx, hz = p.fz;
+        const float hl = len(hx, hz);
+        if (hl < 0.01f) { hx = (float)tm[p.team].side; hz = 0; } else { hx /= hl; hz /= hl; }
+        ball.vx = hx * 420; ball.vz = hz * 420; ball.vy = 120;
         playSfx("player/kick");
     }
 }
 
 void Match::slide(Player& p) {
     p.st = ST_SLIDE; p.stT = 0; p.stDur = ball.owner == (int)(&p - pl) ? 0.25f : 0.35f;
-    const float l = len(p.fx, p.fz);
+    float l = len(p.fx, p.fz);
+    if (l < 0.01f) { p.fx = (float)tm[p.team].side; p.fz = 0; l = 1; }
     p.vx = p.fx / l * 320; p.vz = p.fz / l * 320;
     setAnim(p, 10);
     playSfx("player/slide");
@@ -418,7 +446,7 @@ void Match::updateHuman(Team& t, Player& p, const Pad& pad, float dt) {
             t.chargeS += dt;
             if (!pad.s || t.chargeS >= 0.6f) {
                 // Apuntar: arriba = palo de arriba, abajo = palo de abajo; hacia atrás = picarla.
-                const float aim = pad.dz < -0.3f ? -GOAL_Z * 0.75f : pad.dz > 0.3f ? GOAL_Z * 0.75f : 0;
+                const float aim = pad.dz < -0.3f ? -1.0f : pad.dz > 0.3f ? 1.0f : 0;
                 const bool chip = pad.dx * t.side < -0.5f && t.chargeS < 0.3f;
                 shoot(p, t.chargeS, aim, chip);
                 t.chargeS = -1;
@@ -478,7 +506,7 @@ void Match::updateCarrierAI(Player& p, float dt) {
         const float r = frand();
         if (dGoal < 300 || r < 0.55f) {
             const float charge = dGoal < 260 ? frand(0, 0.3f) : dGoal < 420 ? frand(0.1f, 0.6f) : frand(0.3f, 0.7f);
-            shoot(p, charge, frand(-GOAL_Z * 0.8f, GOAL_Z * 0.8f), false);
+            shoot(p, charge, frand(-0.9f, 0.9f), false);
             return;
         }
     }
@@ -486,55 +514,85 @@ void Match::updateCarrierAI(Player& p, float dt) {
     if (frand() < 0.12f) pass(p, frand() < 0.4f, t.side, 0);
 }
 
+// Salto del golero hacia donde va a estar la pelota (JumpAgainstTheBall: vertical, horizontal, anticipación).
+void Match::gkJump(Player& p, float vy, float h, float predict) {
+    const float bx = ball.x + ball.vx * predict, bz = ball.z + ball.vz * predict;
+    float dx = bx - p.x, dz = bz - p.z;
+    const float d = len(dx, dz);
+    if (d * 4 <= h) { dx *= 4; dz *= 4; }          // ya está cerca: se acomoda sin pasarse
+    else if (d > 0.01f) { dx = dx / d * h; dz = dz / d * h; }
+    p.vx = dx; p.vz = dz;
+    p.valt = vy; p.alt = 0.01f;
+    p.st = ST_GKDIVE; p.stT = 0; p.stDur = 2.0f;
+    if (len(dx, dz) > 1) { p.fx = dx; p.fz = dz; }
+    const bool side = std::fabs(dz) > std::fabs(dx) * 0.7f && len(dx, dz) > 120;
+    if (side) setAnim(p, dz > 0 ? 102 : 100);
+    else setAnim(p, vy >= 240 ? 30 + dirIndex(p) : 320);
+}
+
 void Match::updateGK(Player& p, float dt) {
     const Team& t = tm[p.team];
     const float gx = ownGoalX(p.team);
+    const int me = (int)(&p - pl);
     if (p.st == ST_GKHOLD) {
         p.vx = p.vz = 0;
-        if (p.stT > 1.1f) {
-            // Saca largo a un compañero.
-            setAnim(p, 310 + (t.side < 0 ? 2 : 0));
+        if (p.stT > 0.5f) {
+            // Saque del golero: pelotazo a un compañero adelantado.
             p.st = ST_RUN;
-            ball.owner = (int)(&p - pl);
-            ball.y = 20;
-            pass(p, true, t.side, frand(-0.5f, 0.5f));
+            int best = -1; float bs = -1e9f;
+            for (int i = p.team * 11 + 1; i < p.team * 11 + 11; i++) {
+                const float sc = pl[i].x * t.side + frand(0, 400);
+                if (sc > bs) { bs = sc; best = i; }
+            }
+            ball.owner = me; ball.y = 18;
+            const float tx = best >= 0 ? pl[best].x : gx + t.side * 900, tz = best >= 0 ? pl[best].z : 0;
+            kickBall(p, tx, tz, frand(650, 750), 120, best);
+            setAnim(p, 310 + (t.side < 0 ? 2 : 0));
         }
         return;
     }
-    if (p.st == ST_GKDIVE) return;
-    // Viene un tiro: se tira hacia donde cruza la línea.
-    if (ball.owner < 0 && ball.vx * t.side < -250) {
-        const float tcross = (gx - ball.x) / ball.vx;
-        if (tcross > 0 && tcross < 1.2f) {
-            const float zc = ball.z + ball.vz * tcross;
-            if (std::fabs(zc) < GOAL_Z + 40 && std::fabs(zc - p.z) > 22 && tcross < 0.55f) {
-                p.st = ST_GKDIVE; p.stT = 0; p.stDur = 0.6f;
-                const float dir = zc > p.z ? 1.0f : -1.0f;
-                p.vz = dir * clampf(std::fabs(zc - p.z) / std::max(0.15f, tcross), 120, 340);
-                p.vx = 0;
-                p.fz = dir; p.fx = 0;
-                setAnim(p, dir > 0 ? 102 : 100);
-                return;
-            }
-            p.tx = gx + t.side * 30; p.tz = clampf(zc, -GOAL_Z, GOAL_Z);
-        }
-    } else {
-        // Pelota suelta cerca del arco y sin nadie: sale a buscarla.
-        const float bd = len(ball.x - p.x, ball.z - p.z);
-        const int rival = nearestTo(1 - p.team, ball.x, ball.z, -1, false);
-        const float rd = rival >= 0 ? len(pl[rival].x - ball.x, pl[rival].z - ball.z) : 1e9f;
-        if (ball.owner < 0 && std::fabs(ball.x - gx) < 260 && std::fabs(ball.z) < 330 && bd < rd + 20) { p.tx = ball.x; p.tz = ball.z; }
-        else { p.tx = gx + t.side * 36; p.tz = clampf(ball.z * 0.16f, -GOAL_Z + 20, GOAL_Z - 20); }
+    const float bd = len(ball.x - p.x, ball.z - p.z);
+    // Pelota suelta cerca (105): salta hacia ella (3 de cada 4 salto normal, 1 "el mejor salto").
+    if (ball.owner < 0 && bd < 105 && p.cool <= 0) {
+        float vy = 200, h = 400, pr = 0.1f;
+        if (bd > 70 && ball.y <= 40 && ball.vy < 0) { vy = 100; h = 460; }
+        const float landT = ball.vy > 0 || ball.y > 0 ? (ball.vy + std::sqrt(std::max(0.0f, ball.vy * ball.vy + 2 * G * ball.y))) / G : 0;
+        const float lx = ball.x + ball.vx * landT, lz = ball.z + ball.vz * landT;
+        if (ball.y > 30 && (len(ball.x - p.x, ball.z - p.z) < 60 || len(lx - p.x, lz - p.z) < 30)) { vy = 240; h = 60; pr = 0; }
+        if (ball.y > 60) vy = 300;
+        p.bestJump = rand() % 4 == 0;
+        gkJump(p, vy, h, pr);
+        GLOG("SALTO golero %d vy %.0f h %.0f pelota %.0f alto %.0f", p.team, vy, h, len(ball.vx, ball.vz), ball.y);
+        return;
     }
+    // Defensa: rival con la pelota a menos de 100 -> saltito hacia la pelota y a veces barrida.
+    if (ball.owner >= 0 && pl[ball.owner].team != p.team && bd < 100 && p.stT > 0.1f) {
+        p.tackleAfter = rand() % 2 == 0;
+        p.bestJump = false;
+        gkJump(p, 60, 400, 0);
+        return;
+    }
+    // Ubicación: sobre la línea entre la pelota y el centro del arco, cerca de la línea.
+    const float ax = ball.x - gx, az = ball.z;
+    const float ad = std::max(1.0f, len(ax, az));
+    const float out = 30;
+    float tx = gx + ax / ad * out, tz = az / ad * out;
+    if (std::fabs(ball.x - gx) < 700) tz = clampf(ball.z * 0.22f, -GOAL_Z + 22, GOAL_Z - 22);
+    tx = gx + t.side * std::max(24.0f, std::fabs(tx - gx));
+    // Pelota suelta dentro del área y sin rival más cerca: sale a buscarla.
+    const int rival = nearestTo(1 - p.team, ball.x, ball.z, -1, false);
+    const float rd = rival >= 0 ? len(pl[rival].x - ball.x, pl[rival].z - ball.z) : 1e9f;
+    if (ball.owner < 0 && std::fabs(ball.x - gx) < 270 && std::fabs(ball.z) < 330 && bd < rd + 30) { tx = ball.x; tz = ball.z; }
+    p.tx = tx; p.tz = tz;
     const float dx = p.tx - p.x, dz = p.tz - p.z, d = len(dx, dz);
-    const float sp = std::min(p.speed() * 1.05f, d * 6);
+    const float sp = std::min(p.speed() * 1.1f, d * 6);
     if (d > 2) { p.vx = dx / d * sp; p.vz = dz / d * sp; } else p.vx = p.vz = 0;
-    p.fx = (ball.x - p.x); p.fz = (ball.z - p.z);
+    p.fx = ball.x - p.x; p.fz = ball.z - p.z;
     (void)dt;
 }
 
 void Match::updateAI(Player& p, float dt) {
-    if (p.gk() && (p.st == ST_RUN || p.st == ST_GKHOLD)) { updateGK(p, dt); return; }
+    if (p.gk()) { if (p.st == ST_RUN || p.st == ST_GKHOLD) updateGK(p, dt); return; }
     if (p.busy() || p.st != ST_RUN) return;
     const int me = (int)(&p - pl);
     if (ball.owner == me) { updateCarrierAI(p, dt); return; }
@@ -584,7 +642,8 @@ void Match::updateAI(Player& p, float dt) {
 void Match::movePlayer(Player& p, float dt) {
     p.stT += dt;
     p.cool -= dt;
-    if (p.alt > 0 || p.valt > 0) { p.alt += p.valt * dt; p.valt -= G * 1.2f * dt; if (p.alt <= 0) { p.alt = 0; p.valt = 0; } }
+    bool landed = false;
+    if (p.alt > 0 || p.valt > 0) { p.alt += p.valt * dt; p.valt -= PG * dt; if (p.alt <= 0) { p.alt = 0; p.valt = 0; landed = true; } }
     switch (p.st) {
         case ST_KICK:
             if (p.stT >= p.stDur) p.st = ST_RUN;
@@ -602,8 +661,19 @@ void Match::movePlayer(Player& p, float dt) {
             if (p.stT >= p.stDur && p.alt <= 0) p.st = ST_RUN;
             break;
         case ST_GKDIVE:
-            p.vz *= 1 - 1.5f * dt;
-            if (p.stT >= p.stDur) { p.st = ST_FALL; p.stT = 0; p.stDur = 0.35f; }
+            if (landed || p.stT >= p.stDur) {
+                if (p.tackleAfter) {   // GOAL_KEEPER_TACKLE: barrida hacia la pelota
+                    p.tackleAfter = false;
+                    p.fx = ball.x - p.x; p.fz = ball.z - p.z;
+                    const float l = std::max(1.0f, len(p.fx, p.fz)); p.fx /= l; p.fz /= l;
+                    slide(p); p.stDur = 0.35f;
+                } else {
+                    const bool wasSide = p.anim == 100 || p.anim == 102;
+                    p.st = ST_FALL; p.stT = 0; p.stDur = wasSide ? 0.45f : 0.2f;
+                    p.vx *= 0.3f; p.vz *= 0.3f;
+                    if (!wasSide) setAnim(p, 20 + dirIndex(p));
+                }
+            }
             break;
         default: break;
     }
@@ -651,21 +721,29 @@ void Match::checkPossession(float dt) {
         Player& p = pl[i];
         if (p.cool > 0 || p.st == ST_FALL || p.st == ST_HEADER) continue;
         const float d = len(ball.x - p.x, ball.z - p.z);
-        if (p.gk() && (p.st == ST_RUN || p.st == ST_GKDIVE)) {
-            const bool inArea = std::fabs(ball.x - ownGoalX(p.team)) < 270 && std::fabs(ball.z) < 330;
-            if (inArea && d < (p.st == ST_GKDIVE ? 30.0f : 20.0f) && ball.y < 70) {
+        if (p.gk() && (p.st == ST_RUN || p.st == ST_GKDIVE || p.st == ST_SLIDE)) {
+            const bool inArea = std::fabs(ball.x - ownGoalX(p.team)) < 300 && std::fabs(ball.z) < 360;
+            const float reach = p.st == ST_GKDIVE ? 30.0f : 22.0f;
+            if (inArea && d < reach && ball.y >= p.alt - 6 && ball.y <= p.alt + 70) {
                 const float sp = len(ball.vx, ball.vz);
-                const float sure = 0.45f + 0.12f * tm[p.team].def->goalKeeper - sp / 4000.0f + (p.st == ST_GKDIVE ? 0.0f : 0.25f);
-                if (sp < 260 || frand() < sure) {
+                float sure = 0.4f + 0.08f * tm[p.team].def->goalKeeper - sp / 2400.0f;
+                if (p.bestJump) sure += 0.2f;
+                if (p.st == ST_RUN && d < 14) sure += 0.15f;
+                if (sp < 320 || frand() < sure) {
                     giveBall(i);
-                    p.st = ST_GKHOLD; p.stT = 0; p.vx = p.vz = 0;
+                    p.st = ST_GKHOLD; p.stT = 0; p.vx = p.vz = 0; p.valt = 0; p.alt = 0;
+                    p.tackleAfter = false;
                     playSfx("player/catch");
-                    if (sp > 500) playSfx("tribuna/shortSuccess");
+                    GLOG("ATAJADA golero %d vel %.0f alto %.0f salto %d", p.team, sp, ball.y, (int)(p.alt > 1));
+                    if (sp > 450) playSfx("tribuna/shortSuccess");
                 } else {
-                    // Rechazo.
-                    ball.vx = -ball.vx * 0.35f; ball.vz = frand(-300, 300); ball.vy = 160;
-                    ball.lastTeam = p.team; ball.lastTouch = i; p.cool = 0.4f;
+                    // Rebote contra el golero.
+                    const float s2 = std::max(160.0f, sp * 0.4f);
+                    const float rx = -ball.vx, rz = ball.vz + frand(-sp, sp) * 0.6f, rl = std::max(1.0f, len(rx, rz));
+                    ball.vx = rx / rl * s2; ball.vz = rz / rl * s2; ball.vy = frand(90, 220);
+                    ball.lastTeam = p.team; ball.lastTouch = i; p.cool = 0.35f;
                     playSfx("tribuna/shortSuccess");
+                    GLOG("REBOTE golero %d vel %.0f", p.team, sp);
                 }
                 return;
             }
@@ -687,7 +765,8 @@ void Match::checkPossession(float dt) {
 void Match::updateBall(float dt) {
     if (Player* o = owner()) {
         if (o->st == ST_GKHOLD || o->st == ST_THROW) {
-            ball.x = o->x + o->fx * 4; ball.z = o->z + 1; ball.y = o->st == ST_THROW ? 44 : 22;
+            const float fl = std::max(0.01f, len(o->fx, o->fz));
+            ball.x = o->x + o->fx / fl * 5; ball.z = o->z + 1; ball.y = o->st == ST_THROW ? 44 : 16;
             return;
         }
         // Barrida al que lleva la pelota.
@@ -715,16 +794,25 @@ void Match::updateBall(float dt) {
         return;
     }
     const float px = ball.x, pz = ball.z;
-    ball.x += ball.vx * dt; ball.z += ball.vz * dt; ball.y += ball.vy * dt;
-    ball.vy -= G * dt;
+    const bool onGround = ball.y <= 0 && ball.vy <= 0;
+    ball.x += ball.vx * dt; ball.z += ball.vz * dt;
+    if (!onGround) { ball.y += ball.vy * dt - 0.5f * G * dt * dt; ball.vy -= G * dt; }
     if (ball.y <= 0) {
         ball.y = 0;
-        if (ball.vy < -70) { ball.vy = -ball.vy * 0.45f; ball.vx *= 0.85f; ball.vz *= 0.85f; }
-        else ball.vy = 0;
+        if (ball.vy < 0) {
+            // Pique: la vertical rebota con 0.65 y la horizontal pierde 35%.
+            ball.vy = -ball.vy * BOUNCE;
+            if (ball.vy <= BOUNCE_MIN) ball.vy = 0;
+            ball.vx *= BOUNCE; ball.vz *= BOUNCE;
+        }
     }
-    const float sp = len(ball.vx, ball.vz);
+    float sp = len(ball.vx, ball.vz);
+    if (sp > 1300) {   // velocidad máxima de la pelota
+        ball.vx *= 1300 / sp; ball.vz *= 1300 / sp; sp = 1300;
+    }
     if (sp > 0) {
-        const float dec = ball.y <= 0 ? (sp * 0.75f + 50) * dt : sp * 0.08f * dt;
+        // Rodando: frena 100 por segundo; en el aire, 35% de su velocidad por segundo.
+        const float dec = (ball.y <= 0 && ball.vy == 0 ? ROLL_FRICTION : sp * AIR_DRAG) * dt;
         const float ns = std::max(0.0f, sp - dec);
         ball.vx *= ns / sp; ball.vz *= ns / sp;
     }
@@ -764,6 +852,7 @@ void Match::updateBall(float dt) {
 
 void Match::goalScored(int team) {
     tm[team].goals++;
+    GLOG("GOL equipo %d (%d-%d) alto %.0f z %.0f", team, tm[0].goals, tm[1].goals, ball.y, ball.z);
     goalTeam = team;
     phase = PH_GOAL; phaseT = 0;
     lastScorer = ball.lastTeam == team ? ball.lastTouch : -1;
@@ -927,6 +1016,7 @@ void Match::update(float dt, float rdt) {
             return;
         case PH_HALFTIME:
             for (auto& p : pl) { p.vx = p.vz = 0; setAnim(p, 20 + dirIndex(p)); stepAnim(p, dt); }
+            updateBall(dt);
             if (phaseT > 2.5f) {
                 half = 1; clock = 0;
                 tm[0].side = -tm[0].side; tm[1].side = -tm[1].side;
@@ -970,6 +1060,11 @@ void Match::update(float dt, float rdt) {
         // Cambio automático cuando el elegido sale de la pantalla.
         Player& s = pl[t * 11 + T.sel];
         const SDL_FPoint sp = proj(s.x, s.z, 0);
+        // Si el rival tiene la pelota, se pasa al compañero que está mucho más cerca de ella.
+        if (ball.owner >= 0 && pl[ball.owner].team != t) {
+            const int n = nearestTo(t, ball.x, ball.z);
+            if (n >= 0 && n != t * 11 + T.sel && len(s.x - ball.x, s.z - ball.z) > len(pl[n].x - ball.x, pl[n].z - ball.z) * 1.6f + 60) T.sel = n - t * 11;
+        }
         if (ball.owner != t * 11 + T.sel && (sp.x < camX - 20 || sp.x > camX + g_view.w + 20 || sp.y < camY - 10 || sp.y > camY + 330)) switchPlayer(T, true);
     }
     for (int i = 0; i < 22; i++) {
@@ -1193,8 +1288,13 @@ MatchResult Match::run() {
         if (paused) { plat::setTouchOverlay(false); updatePause(); if (!paused) plat::setTouchOverlay(true); return !quit; }
         if (plat::pressed(plat::BTN_START) && phase != PH_END) { paused = true; pauseSel = 0; pauseConfirm = false; click(); return true; }
         readPads();
-        const float sdt = dt * SPEEDS[setup.speed & 3];
-        update(sdt, dt);
+        float sdt = dt * SPEEDS[setup.speed & 3], rdt = dt;
+#ifdef HOST
+        // Pruebas: GARRA_FAST=n corre el partido n veces más rápido (en pasos chicos).
+        static const int fast = getenv("GARRA_FAST") ? atoi(getenv("GARRA_FAST")) : 1;
+        for (int k = 1; k < fast; k++) { readPads(); update(sdt, rdt); if (finished) return false; }
+#endif
+        update(sdt, rdt);
         return true;
     }, [&] { draw(); });
     plat::setTouchOverlay(false);
